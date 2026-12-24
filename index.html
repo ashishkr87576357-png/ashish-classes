@@ -8,9 +8,10 @@
 body{font-family:Arial,sans-serif;margin:0;background:#f4f6ff;text-align:center}
 header{background:#4b2ee5;color:white;padding:30px 15px}
 h1{margin:0;font-size:34px}
-p{font-size:17px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:20px}
-a{background:white;color:#4b2ee5;text-decoration:none;font-size:20px;font-weight:bold;padding:22px 5px;border-radius:16px;box-shadow:0 3px 10px #ccc}
+button{background:white;color:#4b2ee5;border:0;font-size:20px;font-weight:bold;padding:22px 5px;border-radius:16px;box-shadow:0 3px 10px #ccc}
+#subjects{display:none;padding:10px 20px 30px}
+#subjects button{background:#4b2ee5;color:white;width:100%;margin:7px 0}
 footer{padding:20px;color:#555}
 </style>
 </head>
@@ -20,14 +21,28 @@ footer{padding:20px;color:#555}
 <p>Class 1 se 12 tak - Video, Notes aur Test</p>
 </header>
 <h2>Apni Class Chuno 👇</h2>
-<div class="grid">
-<a href="#">Class 1</a><a href="#">Class 2</a>
-<a href="#">Class 3</a><a href="#">Class 4</a>
-<a href="#">Class 5</a><a href="#">Class 6</a>
-<a href="#">Class 7</a><a href="#">Class 8</a>
-<a href="#">Class 9</a><a href="#">Class 10</a>
-<a href="#">Class 11</a><a href="#">Class 12</a>
+<div class="grid" id="classes"></div>
+<div id="subjects">
+<h2 id="title"></h2>
+<button>📐 Maths</button>
+<button>🔬 Science</button>
+<button>📖 English</button>
+<button>📚 Hindi</button>
+<button>🌍 Social Science</button>
+<button>🕉️ Sanskrit</button>
 </div>
 <footer>Padho, Samjho, Aage Badho 🚀</footer>
+<script>
+for(let i=1;i<=12;i++){
+let b=document.createElement('button');
+b.innerText='Class '+i;
+b.onclick=function(){
+document.getElementById('subjects').style.display='block';
+document.getElementById('title').innerText='Class '+i+' ke Subject 👇';
+document.getElementById('subjects').scrollIntoView({behavior:'smooth'});
+};
+document.getElementById('classes').appendChild(b);
+}
+</script>
 </body>
 </html>
