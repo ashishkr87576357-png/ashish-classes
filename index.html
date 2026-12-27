@@ -761,5 +761,34 @@ setInterval(()=>{
   },8000);
 })();
 </script>
+  <style>
+body{padding-bottom:75px!important;background:#f4f7fb!important}
+header,nav,.header,.navbar{box-shadow:0 2px 10px rgba(0,0,0,.08)!important}
+.card,.course,.box,section>div{border-radius:16px!important}
+#appbar{position:fixed;left:0;right:0;bottom:0;height:65px;background:white;z-index:900;display:flex;box-shadow:0 -2px 12px rgba(0,0,0,.12)}
+#appbar a{flex:1;text-align:center;text-decoration:none;color:#444;font-size:12px;padding-top:8px;font-weight:700}
+#appbar a span{display:block;font-size:22px}
+#appbar a:first-child{color:#0039a6}
+</style>
+<div id="appbar">
+  <a href="#"><span>🏠</span>Home</a>
+  <a href="#courses"><span>📚</span>Course</a>
+  <a href="#test"><span>📝</span>Test</a>
+  <a href="#profile"><span>👤</span>Profile</a>
+</div>
+<script>
+(function(){
+  // Upar header me jahan purana cap wala logo hai, wahan naya logo lagao
+  let tasveerein=document.querySelectorAll("header img, nav img, .header img, .navbar img, .logo img");
+  tasveerein.forEach(function(img){
+    img.src="IMG-20261227-WA4171.jpg";
+    img.style.width="52px";
+    img.style.height="52px";
+    img.style.objectFit="contain";
+    img.style.borderRadius="50%";
+    img.style.verticalAlign="middle";
+  });
+})();
+</script>
 </body>
 </html>
