@@ -1149,5 +1149,20 @@ function fLogout(){
   }
 })();
 </script>
+<script>
+(function(){
+  let box=document.getElementById("fLogin");
+  if(box){
+    let heading=box.querySelector("h2");
+    if(heading) heading.remove();
+  }
+  let idBox=document.getElementById("nId");
+  if(idBox) idBox.placeholder="Mobile Number";
+  // Kahin owner likha dikhe to hata do
+  document.querySelectorAll("#ownerPage h2").forEach(function(el){
+    el.innerText="Control Panel";
+  });
+})();
+</script>
 </body>
 </html>
