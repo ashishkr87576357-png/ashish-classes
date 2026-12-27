@@ -2,138 +2,191 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LEARNER BABU</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#f2f5ff;color:#172554;padding-bottom:75px}
-header{background:linear-gradient(135deg,#0039a6,#0066ff);color:white;padding:18px 16px 22px;border-radius:0 0 24px 24px}
-.top{display:flex;justify-content:space-between;align-items:center}
+*{box-sizing:border-box;font-family:Arial}
+body{margin:0;background:#f2f5ff;color:#172554;padding-bottom:78px}
+.screen{display:none;min-height:100vh}
+.screen.active{display:block}
+header{background:linear-gradient(135deg,#0039a6,#0066ff);color:#fff;padding:18px 16px 22px;border-radius:0 0 24px 24px}
 .logo{font-size:25px;font-weight:900}.logo span{color:#ffd60a}
-.bell{background:#ffffff2b;padding:9px 11px;border-radius:50%}
-.tag{opacity:.9;margin:5px 0 15px}
-.search{background:white;border-radius:14px;padding:14px;color:#777}
-.banner{margin:16px;background:linear-gradient(135deg,#ff7a00,#ffb300);color:white;padding:22px;border-radius:20px}
-.banner h2{margin:0;font-size:27px}.banner p{margin:7px 0 14px}
-.banner button{background:white;color:#e65100;border:0;padding:10px 18px;border-radius:20px;font-weight:bold}
-.section{padding:4px 16px}.section h2{font-size:21px}
+.search{background:#fff;border-radius:14px;padding:14px;color:#777;margin-top:14px}
+.banner{margin:16px;background:linear-gradient(135deg,#ff7a00,#ffb300);color:#fff;padding:22px;border-radius:20px}
+.banner button{background:#fff;color:#e65100;border:0;padding:10px 18px;border-radius:20px;font-weight:bold}
+.section{padding:4px 16px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.card{background:white;border-radius:18px;padding:18px 12px;box-shadow:0 4px 14px #0001;text-align:center;border:0}
-.icon{font-size:36px}.card b{display:block;font-size:19px;margin-top:7px;color:#0039a6}
-#subjects,#study,#loginBox{display:none}
-.subject{width:100%;background:white;border:0;border-radius:16px;padding:17px;margin:8px 0;text-align:left;font-size:19px;font-weight:bold;color:#172554}
-.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.tab{background:#0039a6;color:white;border:0;border-radius:15px;padding:18px 4px;font-weight:bold}
-.note{background:white;border-radius:16px;padding:18px;margin-top:14px}
-input{width:100%;padding:15px;margin:7px 0;border:2px solid #dbeafe;border-radius:14px;font-size:17px}
-.bigbtn{width:100%;padding:15px;margin:7px 0;border:0;border-radius:14px;background:#0039a6;color:white;font-size:18px;font-weight:bold}
-.green{background:#00a651}.red{background:#e53935}
-#loginMsg{font-weight:bold;text-align:center}
-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:grid;grid-template-columns:repeat(4,1fr);padding:10px 0;box-shadow:0 -3px 15px #0002;text-align:center;font-size:13px}
-nav div{cursor:pointer}nav b{color:#0039a6}
+.card{background:#fff;border:0;border-radius:18px;padding:18px 10px;box-shadow:0 4px 14px #0001}
+.card b{display:block;font-size:19px;color:#0039a6;margin-top:6px}
+.pagehead{background:#0039a6;color:#fff;padding:18px;font-size:21px;font-weight:bold}
+.back{cursor:pointer;margin-right:12px}
+.form{padding:18px}
+input,textarea{width:100%;padding:15px;margin:7px 0;border:2px solid #dbeafe;border-radius:14px;font-size:16px;background:#fff}
+.bigbtn{width:100%;padding:15px;margin:8px 0;border:0;border-radius:14px;background:#0039a6;color:#fff;font-size:18px;font-weight:bold}
+.green{background:#00a651}.red{background:#e53935}.light{background:#e3edff;color:#0039a6}
+.msg{text-align:center;font-weight:bold}
+.subject{width:100%;background:#fff;border:0;border-radius:16px;padding:18px;margin:8px 0;text-align:left;font-size:19px;font-weight:bold}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:16px}
+.tab{background:#0039a6;color:#fff;border:0;border-radius:15px;padding:18px 4px;font-weight:bold}
+.note{background:#fff;border-radius:16px;padding:18px;margin:0 16px;line-height:1.7}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:grid;grid-template-columns:repeat(4,1fr);padding:10px 0;box-shadow:0 -3px 15px #0002;text-align:center;font-size:13px;z-index:9}
+nav div{cursor:pointer}
 </style>
 </head>
 <body>
-<header>
-<div class="top"><div class="logo">🎓 LEARNER <span>BABU</span></div><div class="bell">🔔</div></div>
-<p class="tag" id="hello">Padho, Samjho, Aage Badho 🚀</p>
-<div class="search">🔍 Class ya Subject khojo...</div>
-</header>
 
+<!-- HOME -->
+<div class="screen active" id="home">
+<header><div class="logo">🎓 LEARNER <span>BABU</span></div>
+<p id="hello">Padho, Samjho, Aage Badho 🚀</p>
+<div class="search">🔍 Class ya Subject khojo...</div></header>
 <div class="banner"><h2>Class 1 se 12 tak</h2><p>Video, Notes aur Test bilkul FREE!</p>
-<button onclick="document.getElementById('classes').scrollIntoView({behavior:'smooth'})">Padhai Shuru Karo ▶</button></div>
-
-<div class="section" id="loginBox">
-<h2>👤 Login / Naya Account</h2>
-<div class="note">
-<input id="email" type="email" placeholder="📧 Apna Email likho">
-<input id="password" type="password" placeholder="🔐 Password (kam se kam 6 akshar)">
-<button class="bigbtn" onclick="login()">Login Karo</button>
-<button class="bigbtn green" onclick="signup()">Naya Account Banao</button>
-<button class="bigbtn red" id="logoutBtn" style="display:none" onclick="logout()">Logout Karo</button>
-<p id="loginMsg"></p>
-</div>
+<button onclick="show('classes')">Padhai Shuru Karo ▶</button></div>
+<div class="section"><h2>📚 Apni Class Chuno</h2><div class="grid" id="classGrid"></div></div>
 </div>
 
-<div class="section" id="classes"><h2>📚 Apni Class Chuno</h2><div class="grid" id="classGrid"></div></div>
-<div class="section" id="subjects"><h2 id="subjectTitle"></h2><div id="subjectList"></div></div>
-<div class="section" id="study"><h2 id="studyTitle"></h2>
+<!-- CLASSES -->
+<div class="screen" id="classes">
+<div class="pagehead"><span class="back" onclick="show('home')">←</span>Apni Class Chuno</div>
+<div class="section"><br><div class="grid" id="classGrid2"></div></div>
+</div>
+
+<!-- SUBJECTS -->
+<div class="screen" id="subjects">
+<div class="pagehead"><span class="back" onclick="show('home')">←</span><span id="subjectTitle"></span></div>
+<div class="section" id="subjectList"></div>
+</div>
+
+<!-- STUDY -->
+<div class="screen" id="study">
+<div class="pagehead"><span class="back" onclick="show('subjects')">←</span><span id="studyTitle"></span></div>
 <div class="tabs">
-<button class="tab" onclick="showMsg('🎥 Video jald aa raha hai!')">🎥<br>Video</button>
-<button class="tab" onclick="showMsg('📝 Notes jald aa rahe hain!')">📝<br>Notes</button>
-<button class="tab" onclick="showMsg('✅ Test jald aa raha hai!')">✅<br>Test</button>
-</div><div class="note" id="msg">Upar Video, Notes ya Test dabao 👆</div></div>
+<button class="tab" onclick="note('🎥 Video jald aa raha hai!')">🎥<br>Video</button>
+<button class="tab" onclick="note('📝 Notes jald aa rahe hain!')">📝<br>Notes</button>
+<button class="tab" onclick="note('✅ Test jald aa raha hai!')">✅<br>Test</button>
+</div><div class="note" id="studyMsg">Video, Notes ya Test dabao 👆</div>
+</div>
+
+<!-- LOGIN -->
+<div class="screen" id="login">
+<div class="pagehead"><span class="back" onclick="show('home')">←</span>Login Karo</div>
+<div class="form">
+<h2>👋 Wapas Swagat Hai!</h2>
+<input id="loginEmail" type="email" placeholder="📧 Email Address">
+<input id="loginPass" type="password" placeholder="🔐 Password">
+<button class="bigbtn" onclick="login()">Login Karo</button>
+<p class="msg" id="loginMsg"></p>
+<p style="text-align:center">Naye ho? Account nahi hai?</p>
+<button class="bigbtn light" onclick="show('signup')">Naya Account Banao</button>
+</div>
+</div>
+
+<!-- SIGNUP -->
+<div class="screen" id="signup">
+<div class="pagehead"><span class="back" onclick="show('login')">←</span>Naya Account Banao</div>
+<div class="form">
+<input id="sName" placeholder="👦 Pura Naam *">
+<input id="sFather" placeholder="👨 Pita ka Naam *">
+<textarea id="sAddress" placeholder="🏠 Pura Pata: Gaon, Post, Jila, Rajya *"></textarea>
+<input id="sMobile" type="tel" maxlength="10" placeholder="📱 Mobile Number (10 ank) *">
+<input id="sEmail" type="email" placeholder="📧 Email Address *">
+<input id="sPass" type="password" placeholder="🔐 Password banao (6+ akshar) *">
+<input id="sPass2" type="password" placeholder="🔐 Password phir se likho *">
+<button class="bigbtn green" onclick="signup()">✅ Account Banao</button>
+<p class="msg" id="signupMsg"></p>
+</div>
+</div>
+
+<!-- PROFILE -->
+<div class="screen" id="profile">
+<div class="pagehead"><span class="back" onclick="show('home')">←</span>Meri Profile</div>
+<div class="form"><div class="note" id="profileBox" style="margin:0"></div>
+<button class="bigbtn red" onclick="logout()">Logout Karo</button></div>
+</div>
 
 <nav>
-<div onclick="window.scrollTo({top:0,behavior:'smooth'})"><b>🏠<br>Home</b></div>
-<div onclick="document.getElementById('classes').scrollIntoView({behavior:'smooth'})">📚<br>Courses</div>
-<div>✅<br>Test</div>
+<div onclick="show('home')">🏠<br>Home</div>
+<div onclick="show('classes')">📚<br>Courses</div>
+<div onclick="show('classes')">✅<br>Test</div>
 <div onclick="openProfile()">👤<br>Profile</div>
 </nav>
 
 <script>
-let selectedClass="";
+let selectedClass="",currentUser=null;
+function show(id){
+document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+window.scrollTo(0,0);
+}
+function note(t){document.getElementById("studyMsg").innerText=t;}
 const subjects=[["📐","Maths"],["🔬","Science"],["📖","English"],["📚","Hindi"],["🌍","Social Science"],["🕉️","Sanskrit"]];
+function makeClasses(boxId){
+let box=document.getElementById(boxId);
 for(let i=1;i<=12;i++){
 let b=document.createElement("button");b.className="card";
-b.innerHTML=`<div class="icon">${i<=5?"🎒":i<=10?"📘":"🎯"}</div><b>Class ${i}</b><small>Video • Notes • Test</small>`;
-b.onclick=function(){
+b.innerHTML=`<div style="font-size:36px">${i<=5?"🎒":i<=10?"📘":"🎯"}</div><b>Class ${i}</b><small>Video • Notes • Test</small>`;
+b.onclick=()=>{
 selectedClass=i;
-document.getElementById("subjects").style.display="block";
-document.getElementById("study").style.display="none";
-document.getElementById("subjectTitle").innerText="Class "+i+" ke Subject 👇";
-let list=document.getElementById("subjectList");list.innerHTML="";
-subjects.forEach(function(s){
+document.getElementById("subjectTitle").innerText="Class "+i+" ke Subject";
+let list=document.getElementById("subjectList");list.innerHTML="<br>";
+subjects.forEach(s=>{
 let sb=document.createElement("button");sb.className="subject";
 sb.innerText=s[0]+"  "+s[1]+"   ›";
-sb.onclick=function(){
-document.getElementById("study").style.display="block";
-document.getElementById("studyTitle").innerText="Class "+selectedClass+" • "+s[1];
-document.getElementById("study").scrollIntoView({behavior:"smooth"});
+sb.onclick=()=>{
+document.getElementById("studyTitle").innerText="Class "+i+" • "+s[1];
+show("study");
 };
 list.appendChild(sb);
 });
-document.getElementById("subjects").scrollIntoView({behavior:"smooth"});
+show("subjects");
 };
-document.getElementById("classGrid").appendChild(b);
+box.appendChild(b);
 }
-function showMsg(t){document.getElementById("msg").innerText=t;}
+}
+makeClasses("classGrid");makeClasses("classGrid2");
 function openProfile(){
-let box=document.getElementById("loginBox");
-box.style.display="block";
-box.scrollIntoView({behavior:"smooth"});
+if(!currentUser){show("login");return;}
+let p=JSON.parse(localStorage.getItem("profile_"+currentUser.email)||"{}");
+document.getElementById("profileBox").innerHTML=
+"👦 <b>Naam:</b> "+(p.name||"-")+"<br>👨 <b>Pita:</b> "+(p.father||"-")+
+"<br>📱 <b>Mobile:</b> "+(p.mobile||"-")+"<br>📧 <b>Email:</b> "+currentUser.email+
+"<br>🏠 <b>Pata:</b> "+(p.address||"-");
+show("profile");
 }
 </script>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-const firebaseConfig={apiKey:"AIzaSyDNnm7Y2WlNWkbIH8pA242n3yNEUkIs23I",authDomain:"learner-babu.firebaseapp.com",projectId:"learner-babu",storageBucket:"learner-babu.firebasestorage.app",messagingSenderId:"177811487216",appId:"1:177811487216:web:9b2e9ea03dbeda7d7a4535",measurementId:"G-9VV1SBG2RE"};
-const app=initializeApp(firebaseConfig);
+import{initializeApp}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+const app=initializeApp({apiKey:"AIzaSyDNnm7Y2WlNWkbIH8pA242n3yNEUkIs23I",authDomain:"learner-babu.firebaseapp.com",projectId:"learner-babu",storageBucket:"learner-babu.firebasestorage.app",messagingSenderId:"177811487216",appId:"1:177811487216:web:9b2e9ea03dbeda7d7a4535"});
 const auth=getAuth(app);
-const msg=document.getElementById("loginMsg");
-window.signup=async function(){
+const val=id=>document.getElementById(id).value.trim();
+window.signup=async()=>{
+let m=document.getElementById("signupMsg");
+if(!val("sName")||!val("sFather")||!val("sAddress")||val("sMobile").length!=10||!val("sEmail")){
+m.innerText="❌ Saari jaankari sahi se bharo";return;}
+if(val("sPass").length<6){m.innerText="❌ Password 6 akshar se bada rakho";return;}
+if(val("sPass")!=val("sPass2")){m.innerText="❌ Dono Password ek jaise nahi hain";return;}
 try{
-await createUserWithEmailAndPassword(auth,document.getElementById("email").value,document.getElementById("password").value);
-msg.innerText="🎉 Account ban gaya aur Login ho gaya!";
-}catch(e){msg.innerText="❌ Galti: "+e.message;}
+await createUserWithEmailAndPassword(auth,val("sEmail"),val("sPass"));
+localStorage.setItem("profile_"+val("sEmail"),JSON.stringify({
+name:val("sName"),father:val("sFather"),address:val("sAddress"),mobile:val("sMobile")}));
+m.innerText="🎉 Account ban gaya!";
+setTimeout(()=>openProfile(),800);
+}catch(e){m.innerText="❌ "+e.message;}
 };
-window.login=async function(){
+window.login=async()=>{
 try{
-await signInWithEmailAndPassword(auth,document.getElementById("email").value,document.getElementById("password").value);
-msg.innerText="🎉 Login ho gaya!";
-}catch(e){msg.innerText="❌ Email ya Password galat hai";}
+await signInWithEmailAndPassword(auth,val("loginEmail"),val("loginPass"));
+document.getElementById("loginMsg").innerText="🎉 Login ho gaya!";
+setTimeout(()=>show("home"),700);
+}catch(e){document.getElementById("loginMsg").innerText="❌ Email ya Password galat hai";}
 };
-window.logout=async function(){await signOut(auth);msg.innerText="Logout ho gaya";};
-onAuthStateChanged(auth,function(user){
-if(user){
-document.getElementById("hello").innerText="Namaste 🙏 "+user.email;
-document.getElementById("logoutBtn").style.display="block";
-msg.innerText="✅ Login hai: "+user.email;
-}else{
-document.getElementById("hello").innerText="Padho, Samjho, Aage Badho 🚀";
-document.getElementById("logoutBtn").style.display="none";
-}
+window.logout=async()=>{await signOut(auth);show("home");};
+onAuthStateChanged(auth,user=>{
+currentUser=user;
+document.getElementById("hello").innerText=user?
+"Namaste 🙏 "+user.email:"Padho, Samjho, Aage Badho 🚀";
 });
 </script>
 </body>
