@@ -687,5 +687,28 @@ setInterval(()=>{
   },1500);
 })();
 </script>
+  <style>
+#splash,#splash2,#splash3,#splash4,#splash5,#splash6{display:none!important}
+#splash7{position:fixed;inset:0;background:white;z-index:1100;display:flex;align-items:center;justify-content:center;transition:opacity .6s}
+#s7logo{width:300px;max-width:85vw;transform:scale(.01);border-radius:50%;opacity:0;transition:all 1.2s ease-out}
+</style>
+<div id="splash7">
+  <img id="s7logo" src="IMG-20261227-WA4171.jpg" alt="Learner Babu">
+</div>
+<script>
+(function(){
+  let logo=document.getElementById("s7logo");
+  setTimeout(()=>{
+    logo.style.transform="scale(1)";
+    logo.style.borderRadius="0";
+    logo.style.opacity=1;
+  },100);
+  setTimeout(()=>{
+    let sp=document.getElementById("splash7");
+    sp.style.opacity=0;
+    setTimeout(()=>sp.remove(),650);
+  },4000);
+})();
+</script>
 </body>
 </html>
