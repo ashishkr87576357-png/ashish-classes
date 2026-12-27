@@ -799,5 +799,53 @@ header,nav,.header,.navbar{box-shadow:0 2px 10px rgba(0,0,0,.08)!important}
   }
 })();
   </script>
+  <script>
+(function(){
+  // 1) Cap emoji hatao, tumhara logo lagao
+  let logoBox=document.querySelector(".logo");
+  if(logoBox){
+    logoBox.innerHTML='<img src="IMG-20261227-WA4171.jpg" style="width:46px;height:46px;object-fit:contain;border-radius:50%;vertical-align:middle;background:white"> LEARNER <span style="color:#ffd60a">BABU</span>';
+  }
+
+  // 2) Neeche wale button ko page se jodo
+  let screens=document.querySelectorAll(".screen");
+  function pageKholo(shabd){
+    let mila=null;
+    screens.forEach(function(s){
+      if(s.id.toLowerCase().includes(shabd)) mila=s;
+    });
+    if(mila){
+      screens.forEach(s=>s.classList.remove("active"));
+      mila.classList.add("active");
+      window.scrollTo(0,0);
+    }
+    return mila;
+  }
+  let button=document.querySelectorAll("#appbar a");
+  let kaam=["home","course","test","profile"];
+  button.forEach(function(b,i){
+    b.onclick=function(e){
+      e.preventDefault();
+      if(!pageKholo(kaam[i]) && i==1) pageKholo("class");
+      button.forEach(x=>x.style.color="#444");
+      b.style.color="#0039a6";
+    };
+  });
+
+  // 3) Search kaam kare: jo likho, wahi class dikhe
+  let khoj=document.querySelector(".search input, input[type=search], input[placeholder]");
+  if(khoj){
+    khoj.oninput=function(){
+      let shabd=khoj.value.toLowerCase();
+      document.querySelectorAll(".screen.active *").forEach(function(el){
+        if(el.children.length==0 && /class\s*\d/i.test(el.innerText||"")){
+          let dabba=el.closest("div");
+          if(dabba) dabba.style.display=el.innerText.toLowerCase().includes(shabd)?"":"none";
+        }
+      });
+    };
+  }
+})();
+  </script>
 </body>
 </html>
