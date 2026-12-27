@@ -566,5 +566,64 @@ setInterval(()=>{
   },2700);
 })();
 </script>
-</body>TV
+  <style>
+#splash,#splash2{display:none!important}
+#splash3{position:fixed;inset:0;background:white;z-index:700;transition:opacity .6s}
+#s3wrap{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:16px;transition:all 1.3s ease-in-out;transform-origin:top left}
+#s3logo{width:230px;transform:scale(.01);border-radius:50%;opacity:0;transition:all 1.2s ease-out}
+#s3name{font-size:44px;font-weight:900;white-space:nowrap;min-height:54px}
+#s3name .l{color:#0039a6}#s3name .b{color:#00a651}
+#s3tag{color:#555;letter-spacing:3px;font-size:13px;opacity:0;transition:opacity .8s;white-space:nowrap}
+</style>
+<div id="splash3">
+  <div id="s3wrap">
+    <img id="s3logo" src="IMG-20261227-WA4171.jpg" alt="Learner Babu">
+    <div>
+      <div id="s3name"></div>
+      <div id="s3tag">SEEKHO • SAMJHO • BADHO</div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  let logo=document.getElementById("s3logo");
+  let wrap=document.getElementById("s3wrap");
+
+  // 1) Beech se boond -> pura logo
+  setTimeout(()=>{
+    logo.style.transform="scale(1)";
+    logo.style.borderRadius="0";
+    logo.style.opacity=1;
+  },100);
+
+  // 2) Logo left hat-ta jayega, naam saath-saath likha jayega
+  setTimeout(function(){
+    let name=document.getElementById("s3name");
+    let text="Learner Babu",i=0;
+    (function type(){
+      if(i<text.length){
+        let s=document.createElement("span");
+        s.className=i<7?"l":"b";
+        s.innerText=text[i++];
+        name.appendChild(s);
+        setTimeout(type,130);
+      }else{
+        document.getElementById("s3tag").style.opacity=1;
+        // 3) Dono saath me upar jaakar adjust
+        setTimeout(()=>{
+          wrap.style.left="12px";
+          wrap.style.top="10px";
+          wrap.style.transform="scale(.42)";
+          setTimeout(()=>{
+            let sp=document.getElementById("splash3");
+            sp.style.opacity=0;
+            setTimeout(()=>sp.remove(),650);
+          },1500);
+        },600);
+      }
+    })();
+  },1500);
+})();
+</script>
+</body>
 </html>
