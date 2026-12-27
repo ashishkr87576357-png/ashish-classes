@@ -332,5 +332,14 @@ setTimeout(function(){
   .forEach(function(e){handle.appendChild(e);});
 },600);
     </script>
+  <script>
+setInterval(function(){
+  document.querySelectorAll('#studentList > div').forEach(function(d){
+    if(d.innerText.includes('ashishkr87576357@gmail.com')){
+      d.style.display='none';
+    }
+  });
+},800);
+  </script>
 </body>
 </html>
