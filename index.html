@@ -1245,5 +1245,28 @@ function fLogout(){
   }
 })();
 </script>
+<script>
+(function(){
+  function puranaHatao(){
+    document.querySelectorAll("h1,h2,h3,p,div,span").forEach(function(el){
+      if(el.closest("#finalAuth")) return;
+      let text=(el.innerText||"").trim();
+      if(text==="Mobile Number se Login" || text.includes("Pehle register karo")){
+        let dabba=el;
+        // Upar chadhte jao jab tak pura dabba na mile
+        while(dabba.parentElement &&
+              dabba.parentElement!==document.body &&
+              !dabba.parentElement.classList.contains("screen")){
+          dabba=dabba.parentElement;
+          if(dabba.querySelector("input") && dabba.querySelector("button")) break;
+        }
+        if(dabba && !dabba.closest("#finalAuth")) dabba.remove();
+      }
+    });
+  }
+  puranaHatao();
+  setTimeout(puranaHatao,800);
+})();
+</script>
 </body>
 </html>
