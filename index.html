@@ -341,5 +341,60 @@ setInterval(function(){
   });
 },800);
   </script>
+  <script type="module">
+import{getApp}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import{getFirestore,doc,setDoc}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+const app=getApp(),auth=getAuth(app),db=getFirestore(app);
+
+let box=document.createElement("div");
+box.style.cssText="background:white;padding:18px;border-radius:18px;margin:16px auto;max-width:420px;box-shadow:0 3px 12px #0002;text-align:center";
+box.innerHTML=`
+<h3 style="margin:4px 0 12px">📱 Mobile Number se Login</h3>
+<input id="mNum" type="tel" maxlength="10" placeholder="10 ank ka mobile number" style="width:100%;padding:14px;margin:6px 0;border-radius:12px;border:2px solid #ccc;box-sizing:border-box">
+<input id="mPass" type="password" placeholder="Password (kam se kam 6 akshar)" style="width:100%;padding:14px;margin:6px 0;border-radius:12px;border:2px solid #ccc;box-sizing:border-box">
+<button id="mLogin" style="width:100%;padding:15px;background:#0039a6;color:white;border:0;border-radius:12px;font-weight:bold;font-size:16px;margin-top:8px">🔐 Login Karo</button>
+<button id="mSignup" style="width:100%;padding:15px;background:white;color:#00a651;border:2px solid #00a651;border-radius:12px;font-weight:bold;margin-top:10px">🆕 Naya Account Banao</button>
+<p style="color:#666;font-size:13px">Pehli baar aaye ho to pehle Naya Account banao</p>`;
+
+setInterval(()=>{
+  if(box.parentElement)return;
+  document.querySelectorAll("button").forEach(b=>{
+    if(b.innerText.toLowerCase().includes("google") && b.offsetParent!==null){
+      b.parentElement.insertBefore(box,b.nextSibling);
+    }
+  });
+},800);
+
+function getData(){
+  let mobile=document.getElementById("mNum").value.trim();
+  let pass=document.getElementById("mPass").value;
+  if(!/^[6-9]\d{9}$/.test(mobile)){alert("Sahi 10 ank ka mobile number likho");return null;}
+  if(pass.length<6){alert("Password kam se kam 6 akshar ka rakho");return null;}
+  return{mobile,pass,email:mobile+"@learnerbabu.in"};
+}
+box.querySelector("#mSignup").onclick=async()=>{
+  let d=getData();if(!d)return;
+  try{
+    let r=await createUserWithEmailAndPassword(auth,d.email,d.pass);
+    await setDoc(doc(db,"users",r.user.uid),
+      {name:"Student",email:d.email,mobile:d.mobile,loginType:"mobile"},{merge:true});
+    alert("🎉 Account ban gaya! Ab tum login ho.");
+  }catch(e){
+    alert(e.code==="auth/email-already-in-use"
+      ?"Is number ka account pehle se hai, Login Karo dabao"
+      :"Galti ho gayi: "+e.code);
+  }
+};
+box.querySelector("#mLogin").onclick=async()=>{
+  let d=getData();if(!d)return;
+  try{
+    await signInWithEmailAndPassword(auth,d.email,d.pass);
+    alert("🎉 Login ho gaya!");
+  }catch(e){
+    alert("Mobile number ya password galat hai. Account nahi hai to pehle Naya Account banao.");
+  }
+};
+        </script>
 </body>
 </html>
