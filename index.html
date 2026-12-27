@@ -318,5 +318,19 @@ if(s.exists()&&s.data().blocked&&!isOwner){alert("🚫 Tumhara account Owner ne 
 if(isOwner)onSnapshot(collection(db,"users"),s=>{students=s.docs.map(d=>({id:d.id,...d.data()}));renderStudents();});
 });
   </script>
+  <script>
+setTimeout(function(){
+  var tl=document.getElementById('teacherList');
+  if(tl){tl.previousElementSibling.style.display='none';tl.style.display='none';}
+  var handle=document.getElementById('handleSec');
+  var tName=document.getElementById('tName');
+  var head=tName.previousElementSibling;
+  head.innerText='👨‍🏫 Teacher Accept / Add Karo';
+  [head,tName,document.getElementById('tSub'),
+   document.getElementById('addTeacher'),
+   document.getElementById('ownerTeachers')]
+  .forEach(function(e){handle.appendChild(e);});
+},600);
+    </script>
 </body>
 </html>
