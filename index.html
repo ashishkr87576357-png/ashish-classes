@@ -847,5 +847,78 @@ header,nav,.header,.navbar{box-shadow:0 2px 10px rgba(0,0,0,.08)!important}
   }
 })();
   </script>
+  <style>
+#loginTab{display:flex;gap:8px;margin-bottom:12px}
+#loginTab button{flex:1;padding:11px;border:1.5px solid #0039a6;border-radius:12px;background:white;color:#0039a6;font-weight:700}
+#loginTab button.chuna{background:#0039a6;color:white}
+#googleBtn{width:100%;padding:13px;margin-top:12px;border:1.5px solid #ddd;border-radius:12px;background:white;font-size:15px;font-weight:700}
+</style>
+<script>
+(function(){
+  let form=document.getElementById("loginForm");
+  if(!form) return;
+
+  // Email / Mobile ke button lagao
+  let tab=document.createElement("div");
+  tab.id="loginTab";
+  tab.innerHTML='<button id="tabEmail" class="chuna">📧 Email</button><button id="tabMobile">📱 Mobile</button>';
+  form.insertBefore(tab, form.children[1]);
+
+  // Email wala dabba banao
+  let email=document.createElement("input");
+  email.id="liEmail"; email.type="email"; email.placeholder="Email ID";
+  let mobile=document.getElementById("liMobile");
+  form.insertBefore(email, mobile);
+  mobile.classList.add("chhupa");
+
+  // Google button lagao
+  let g=document.createElement("button");
+  g.id="googleBtn"; g.innerHTML="G &nbsp; Google se Login";
+  g.onclick=function(){ alert("Google login ki setting agle step me jodenge, abhi Email se login karo"); };
+  form.appendChild(g);
+
+  let tareeka="email";
+  tabEmail.onclick=function(){
+    tareeka="email";
+    tabEmail.classList.add("chuna"); tabMobile.classList.remove("chuna");
+    email.classList.remove("chhupa"); mobile.classList.add("chhupa");
+  };
+  tabMobile.onclick=function(){
+    tareeka="mobile";
+    tabMobile.classList.add("chuna"); tabEmail.classList.remove("chuna");
+    mobile.classList.remove("chhupa"); email.classList.add("chhupa");
+  };
+
+  // Register me Email ka dabba bhi lagao
+  let re=document.getElementById("registerForm");
+  let reEmail=document.createElement("input");
+  reEmail.id="reEmail"; reEmail.type="email"; reEmail.placeholder="Email ID";
+  re.insertBefore(reEmail, document.getElementById("reMobile"));
+
+  // Register: email aur mobile dono se account bane
+  window.registerKaro=function(){
+    let naam=reNaam.value.trim(), em=reEmail.value.trim().toLowerCase(),
+        m=reMobile.value.trim(), p=rePass.value;
+    if(!naam||!em.includes("@")||m.length<10||!p)
+      return alert("Naam, sahi Email, mobile number aur password, sab bharo");
+    let data=JSON.stringify({naam:naam,pass:p});
+    localStorage.setItem("lb_"+em,data);
+    localStorage.setItem("lb_"+m,data);
+    alert("Register ho gaya, ab Email ya Mobile, kisi se bhi Login karo");
+    formBadlo("loginForm");
+  };
+
+  // Login: email ya mobile, dono chalega
+  window.loginKaro=function(){
+    let id=(tareeka=="email"?email.value.trim().toLowerCase():mobile.value.trim());
+    let data=JSON.parse(localStorage.getItem("lb_"+id)||"null");
+    if(!data) return alert("Ye register nahi hai, pehle New Register karo");
+    if(data.pass!==liPass.value) return alert("Password galat hai");
+    localStorage.setItem("lb_login",id);
+    document.getElementById("loginPage").classList.add("chhupa");
+    alert("Welcome, "+data.naam+"!");
+  };
+})();
+</script>
 </body>
 </html>
