@@ -1164,5 +1164,86 @@ function fLogout(){
   });
 })();
 </script>
+<style>
+#loginChoice{display:flex;gap:8px;margin-bottom:12px}
+#loginChoice button{flex:1;padding:12px 6px;border:1.5px solid #0039a6;border-radius:12px;background:#fff;color:#0039a6;font-weight:700;font-size:14px}
+#loginChoice button.chuna{background:#0039a6;color:#fff}
+#galtiMsg{color:#d62828;font-size:13px;min-height:18px}
+</style>
+<script>
+(function(){
+  function lagao(){
+    let box=document.getElementById("fLogin");
+    if(!box) return false;
+    box.innerHTML=`
+      <div id="loginChoice">
+        <button id="choiceMobile" class="chuna">📱 Mobile Login</button>
+        <button id="choiceGoogle">G Google Login</button>
+      </div>
+      <input id="nId" type="tel" placeholder="Mobile Number">
+      <input id="nPass" type="password" placeholder="Password">
+      <div id="galtiMsg"></div>
+      <button class="mainBtn" onclick="nayaLogin()">Login</button>
+      <p id="forgotLine" class="chhupa">Password bhool gaye?
+        <span class="link" onclick="fForm('fForgot')">Forgot Password</span></p>
+      <p>Don't have an account?
+        <span class="link" onclick="fForm('fRegister')">New Register</span></p>`;
+
+    let tareeka="mobile";
+    choiceMobile.onclick=function(){
+      tareeka="mobile";
+      choiceMobile.classList.add("chuna"); choiceGoogle.classList.remove("chuna");
+      nId.type="tel"; nId.placeholder="Mobile Number";
+    };
+    choiceGoogle.onclick=function(){
+      tareeka="google";
+      choiceGoogle.classList.add("chuna"); choiceMobile.classList.remove("chuna");
+      nId.type="email"; nId.placeholder="Email ID";
+    };
+
+    window.nayaLogin=function(){
+      let id=nId.value.trim().toLowerCase();
+      let galti=parseInt(localStorage.getItem("lb_galti")||"0");
+      function galat(){
+        galti++; localStorage.setItem("lb_galti",galti);
+        galtiMsg.innerText="Password galat hai ("+galti+" baar)";
+        if(galti>=2) document.getElementById("forgotLine").classList.remove("chhupa");
+      }
+      if(tareeka==="google" && id==="ashishkr87576357@gmail.com"){
+        if(!nPass.value) return alert("Password likho");
+        localStorage.setItem("lb_login",id);
+        localStorage.setItem("lb_time",Date.now());
+        document.getElementById("finalAuth").classList.add("chhupa");
+        chipDikhao({naam:"Ashish",photo:"IMG-20261227-WA4171.jpg"});
+        let h=document.querySelector("#ownerPage h2");
+        if(h) h.innerText="Control Panel";
+        document.getElementById("ownerPage").classList.remove("chhupa");
+        return;
+      }
+      let data=null;
+      if(tareeka==="mobile"){
+        data=JSON.parse(localStorage.getItem("lb_"+id)||"null");
+      }else{
+        Object.keys(localStorage).forEach(function(k){
+          try{ let d=JSON.parse(localStorage.getItem(k));
+            if(d && d.email===id) data=d; }catch(e){}
+        });
+      }
+      if(!data) return alert("Ye register nahi hai, pehle New Register karo");
+      if(data.pass!==nPass.value) return galat();
+      localStorage.setItem("lb_galti","0");
+      localStorage.setItem("lb_login",data.mobile||id);
+      localStorage.setItem("lb_time",Date.now());
+      document.getElementById("finalAuth").classList.add("chhupa");
+      chipDikhao(data);
+      alert("Welcome, "+data.naam+"!");
+    };
+    return true;
+  }
+  if(!lagao()){
+    let t=setInterval(function(){ if(lagao()) clearInterval(t); },500);
+  }
+})();
+</script>
 </body>
 </html>
