@@ -939,5 +939,215 @@ header,nav,.header,.navbar{box-shadow:0 2px 10px rgba(0,0,0,.08)!important}
   setTimeout(logoutJodo,1000);
 })();
   </script>
+<style>
+#loginPage,#authPage,#ownerPanel{display:none!important}
+#finalAuth{position:fixed;inset:0;background:#f4f7fb;z-index:1200;overflow:auto;display:flex;justify-content:center;padding:70px 16px 24px}
+#finalAuth .kona{position:absolute;top:14px;right:14px;width:56px;height:56px;object-fit:contain;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+#finalAuth .dabba{background:#fff;width:100%;max-width:380px;height:fit-content;border-radius:20px;padding:24px 20px;box-shadow:0 8px 30px rgba(0,0,0,.12);text-align:center}
+#finalAuth .badaLogo{width:88px;height:88px;object-fit:contain;border-radius:50%}
+#finalAuth h2{margin:8px 0 14px;color:#0039a6}
+#finalAuth input,#finalAuth textarea{width:100%;padding:12px;margin:6px 0;border:1.5px solid #ddd;border-radius:12px;font-size:15px;box-sizing:border-box;font-family:inherit}
+#finalAuth .mainBtn{width:100%;padding:14px;margin-top:10px;border:0;border-radius:12px;background:#0039a6;color:#fff;font-size:16px;font-weight:700}
+#finalAuth .googleBtn{width:100%;padding:13px;margin-top:12px;border:1.5px solid #ddd;border-radius:12px;background:#fff;font-size:15px;font-weight:700}
+#finalAuth .link{color:#0039a6;font-weight:700;cursor:pointer}
+#finalAuth p{font-size:14px;color:#555}
+#photoPreview{width:84px;height:84px;border-radius:50%;object-fit:cover;background:#eef3ff;display:none;margin:6px auto}
+#userChip{position:fixed;top:64px;right:10px;z-index:950;background:#fff;border-radius:30px;padding:5px 12px 5px 5px;display:flex;align-items:center;gap:8px;box-shadow:0 3px 12px rgba(0,0,0,.18);font-weight:700;font-size:13px;cursor:pointer;max-width:55vw}
+#userChip img,#userChip .bachcha{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#ffe9a8;display:flex;align-items:center;justify-content:center;font-size:20px}
+#profilePage,#ownerPage{position:fixed;inset:0;background:#f4f7fb;z-index:1250;overflow:auto;padding:18px}
+#profilePage .dabba,#ownerPage .dabba{background:#fff;max-width:420px;margin:0 auto;border-radius:20px;padding:22px;box-shadow:0 8px 30px rgba(0,0,0,.12)}
+#profilePage input,#profilePage textarea{width:100%;padding:12px;margin:6px 0;border:1.5px solid #ddd;border-radius:12px;font-size:15px;box-sizing:border-box;font-family:inherit}
+#profilePage .mainBtn,#ownerPage .mainBtn{width:100%;padding:14px;margin-top:10px;border:0;border-radius:12px;background:#0039a6;color:#fff;font-size:16px;font-weight:700}
+#profilePhoto{width:96px;height:96px;border-radius:50%;object-fit:cover;background:#ffe9a8;display:block;margin:0 auto;font-size:56px;text-align:center;line-height:96px}
+.chhupa{display:none!important}
+</style>
+
+<div id="finalAuth" class="chhupa">
+  <img class="kona" src="IMG-20261227-WA4171.jpg" alt="Learner Babu">
+  <div class="dabba">
+    <img class="badaLogo" src="IMG-20261227-WA4171.jpg" alt="Learner Babu">
+
+    <div id="fLogin">
+      <h2>Login Karo</h2>
+      <input id="fId" type="text" placeholder="Mobile Number ya Owner Email">
+      <input id="fPass" type="password" placeholder="Password">
+      <button class="mainBtn" onclick="fLoginKaro()">📱 Mobile se Login</button>
+      <button class="googleBtn" onclick="alert('Google login ki setting agle step me jodenge')">G &nbsp; Google se Login</button>
+      <p><span class="link" onclick="fForm('fForgot')">Forgot Password?</span></p>
+      <p>Account nahi hai? <span class="link" onclick="fForm('fRegister')">New Register</span></p>
+    </div>
+
+    <div id="fRegister" class="chhupa">
+      <h2>New Register</h2>
+      <img id="photoPreview" alt="">
+      <input id="fPhoto" type="file" accept="image/*">
+      <input id="fNaam" type="text" placeholder="Pura Naam">
+      <textarea id="fPata" placeholder="Pura Pata (Address)"></textarea>
+      <input id="fPin" type="tel" maxlength="6" placeholder="Pin Code">
+      <input id="fMobile" type="tel" placeholder="Mobile Number">
+      <input id="fEmail" type="email" placeholder="Email ID">
+      <input id="fRegPass" type="password" placeholder="Password Banao">
+      <input id="fConfirm" type="password" placeholder="Confirm Password">
+      <button class="mainBtn" onclick="fRegisterKaro()">Register Karo</button>
+      <p>Pehle se account hai? <span class="link" onclick="fForm('fLogin')">Login</span></p>
+    </div>
+
+    <div id="fForgot" class="chhupa">
+      <h2>Forgot Password</h2>
+      <input id="fFoMobile" type="tel" placeholder="Mobile Number">
+      <input id="fFoPass" type="password" placeholder="Naya Password">
+      <button class="mainBtn" onclick="fPasswordBadlo()">Password Badlo</button>
+      <p><span class="link" onclick="fForm('fLogin')">Login par wapas jao</span></p>
+    </div>
+  </div>
+</div>
+
+<div id="userChip" class="chhupa" onclick="profileKholo()"></div>
+
+<div id="profilePage" class="chhupa">
+  <div class="dabba">
+    <h2 style="color:#0039a6;text-align:center">Meri Profile</h2>
+    <div id="profilePhoto">🧒</div>
+    <input id="pPhoto" type="file" accept="image/*">
+    <input id="pNaam" type="text" placeholder="Pura Naam">
+    <textarea id="pPata" placeholder="Pura Pata"></textarea>
+    <input id="pPin" type="tel" maxlength="6" placeholder="Pin Code">
+    <input id="pMobile" type="tel" placeholder="Mobile Number" readonly>
+    <input id="pEmail" type="email" placeholder="Email ID">
+    <button class="mainBtn" onclick="profileSave()">Save Karo</button>
+    <button class="mainBtn" style="background:#666" onclick="document.getElementById('profilePage').classList.add('chhupa')">Band Karo</button>
+    <button class="mainBtn" style="background:#d62828" onclick="fLogout()">Logout</button>
+  </div>
+</div>
+
+<div id="ownerPage" class="chhupa">
+  <div class="dabba">
+    <h2 style="color:#0039a6">👑 Owner Panel</h2>
+    <div id="ownerList"></div>
+    <button class="mainBtn" onclick="document.getElementById('ownerPage').classList.add('chhupa')">Homepage Dekho</button>
+    <button class="mainBtn" style="background:#d62828" onclick="fLogout()">Logout</button>
+  </div>
+</div>
+
+<script>
+let OWNER_EMAIL="ashishkr87576357@gmail.com";
+let fPhotoData="";
+
+function fForm(id){
+  ["fLogin","fRegister","fForgot"].forEach(x=>document.getElementById(x).classList.add("chhupa"));
+  document.getElementById(id).classList.remove("chhupa");
+  document.getElementById("finalAuth").scrollTop=0;
+}
+fPhoto.onchange=function(){
+  let file=this.files[0]; if(!file) return;
+  let r=new FileReader();
+  r.onload=e=>{ fPhotoData=e.target.result;
+    photoPreview.src=fPhotoData; photoPreview.style.display="block"; };
+  r.readAsDataURL(file);
+};
+function fRegisterKaro(){
+  let m=fMobile.value.trim();
+  if(!fNaam.value.trim()||!fPata.value.trim()||fPin.value.trim().length!=6||m.length<10||!fEmail.value.includes("@")||!fRegPass.value)
+    return alert("Naam, Pata, 6 ank ka Pin Code, Mobile, Email aur Password, sab sahi bharo");
+  if(fRegPass.value!==fConfirm.value) return alert("Password aur Confirm Password ek jaise nahi hain");
+  let data={naam:fNaam.value.trim(),pata:fPata.value.trim(),pin:fPin.value.trim(),
+    mobile:m,email:fEmail.value.trim().toLowerCase(),pass:fRegPass.value,photo:fPhotoData};
+  localStorage.setItem("lb_"+m,JSON.stringify(data));
+  alert("Register ho gaya, ab Login karo");
+  fForm("fLogin");
+}
+function chipDikhao(data){
+  let chip=document.getElementById("userChip");
+  chip.innerHTML=(data.photo?'<img src="'+data.photo+'">':'<span class="bachcha">🧒</span>')
+    +"<span>"+data.naam+"</span>";
+  chip.classList.remove("chhupa");
+}
+function fLoginKaro(){
+  let id=fId.value.trim().toLowerCase();
+  if(id===OWNER_EMAIL){
+    if(!fPass.value) return alert("Owner password likho");
+    localStorage.setItem("lb_login",id);
+    document.getElementById("finalAuth").classList.add("chhupa");
+    chipDikhao({naam:"Owner",photo:"IMG-20261227-WA4171.jpg"});
+    let list="";
+    Object.keys(localStorage).filter(k=>k.startsWith("lb_")&&k!="lb_login").forEach(function(k){
+      try{ let d=JSON.parse(localStorage.getItem(k));
+        list+="<p><b>"+d.naam+"</b><br>"+(d.mobile||"")+"<br>"+(d.email||"")+"<br>"+(d.pata||"")+" - "+(d.pin||"")+"</p><hr>";
+      }catch(e){}
+    });
+    ownerList.innerHTML=list||"<p>Abhi koi student register nahi hua hai.</p>";
+    document.getElementById("ownerPage").classList.remove("chhupa");
+    return;
+  }
+  let data=JSON.parse(localStorage.getItem("lb_"+id)||"null");
+  if(!data) return alert("Ye number register nahi hai, pehle New Register karo");
+  if(data.pass!==fPass.value) return alert("Password galat hai");
+  localStorage.setItem("lb_login",id);
+  document.getElementById("finalAuth").classList.add("chhupa");
+  chipDikhao(data);
+  alert("Welcome, "+data.naam+"!");
+}
+function fPasswordBadlo(){
+  let m=fFoMobile.value.trim();
+  let data=JSON.parse(localStorage.getItem("lb_"+m)||"null");
+  if(!data) return alert("Ye number register nahi hai");
+  if(!fFoPass.value) return alert("Naya password likho");
+  data.pass=fFoPass.value;
+  localStorage.setItem("lb_"+m,JSON.stringify(data));
+  alert("Password badal gaya, ab Login karo");
+  fForm("fLogin");
+}
+function profileKholo(){
+  let id=localStorage.getItem("lb_login");
+  if(id===OWNER_EMAIL){ document.getElementById("ownerPage").classList.remove("chhupa"); return; }
+  let d=JSON.parse(localStorage.getItem("lb_"+id)||"null"); if(!d) return;
+  pNaam.value=d.naam||""; pPata.value=d.pata||""; pPin.value=d.pin||"";
+  pMobile.value=d.mobile||id; pEmail.value=d.email||"";
+  profilePhoto.innerHTML=d.photo?'<img src="'+d.photo+'" style="width:96px;height:96px;border-radius:50%;object-fit:cover">':"🧒";
+  document.getElementById("profilePage").classList.remove("chhupa");
+}
+pPhoto.onchange=function(){
+  let file=this.files[0]; if(!file) return;
+  let r=new FileReader();
+  r.onload=e=>{
+    let id=localStorage.getItem("lb_login");
+    let d=JSON.parse(localStorage.getItem("lb_"+id));
+    d.photo=e.target.result;
+    localStorage.setItem("lb_"+id,JSON.stringify(d));
+    profileKholo(); chipDikhao(d);
+  };
+  r.readAsDataURL(file);
+};
+function profileSave(){
+  let id=localStorage.getItem("lb_login");
+  let d=JSON.parse(localStorage.getItem("lb_"+id));
+  d.naam=pNaam.value.trim(); d.pata=pPata.value.trim();
+  d.pin=pPin.value.trim(); d.email=pEmail.value.trim().toLowerCase();
+  localStorage.setItem("lb_"+id,JSON.stringify(d));
+  chipDikhao(d);
+  alert("Profile save ho gayi");
+  document.getElementById("profilePage").classList.add("chhupa");
+}
+function fLogout(){
+  localStorage.removeItem("lb_login");
+  document.getElementById("userChip").classList.add("chhupa");
+  document.getElementById("profilePage").classList.add("chhupa");
+  document.getElementById("ownerPage").classList.add("chhupa");
+  fForm("fLogin");
+  document.getElementById("finalAuth").classList.remove("chhupa");
+}
+(function(){
+  let id=localStorage.getItem("lb_login");
+  if(!id){
+    document.getElementById("finalAuth").classList.remove("chhupa");
+  }else if(id===OWNER_EMAIL){
+    chipDikhao({naam:"Owner",photo:"IMG-20261227-WA4171.jpg"});
+  }else{
+    let d=JSON.parse(localStorage.getItem("lb_"+id)||"null");
+    if(d) chipDikhao(d);
+    else document.getElementById("finalAuth").classList.remove("chhupa");
+  }
+})();
+</script>
 </body>
 </html>
