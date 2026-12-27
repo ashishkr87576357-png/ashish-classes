@@ -790,5 +790,14 @@ header,nav,.header,.navbar{box-shadow:0 2px 10px rgba(0,0,0,.08)!important}
   });
 })();
 </script>
+  <script>
+(function(){
+  let bar=document.getElementById("appbar");
+  if(bar){
+    bar.style.display="none";
+    setTimeout(()=>{ bar.style.display="flex"; },8100);
+  }
+})();
+  </script>
 </body>
 </html>
