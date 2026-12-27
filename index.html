@@ -920,5 +920,24 @@ header,nav,.header,.navbar{box-shadow:0 2px 10px rgba(0,0,0,.08)!important}
   };
 })();
 </script>
+  <script>
+(function(){
+  function logoutJodo(){
+    document.querySelectorAll("button,a,div,span").forEach(function(el){
+      if(el.children.length==0 && /logout|log out/i.test(el.innerText||"")){
+        el.onclick=function(e){
+          e.preventDefault();
+          e.stopPropagation();
+          localStorage.removeItem("lb_login");
+          formBadlo("loginForm");
+          document.getElementById("loginPage").classList.remove("chhupa");
+        };
+      }
+    });
+  }
+  logoutJodo();
+  setTimeout(logoutJodo,1000);
+})();
+  </script>
 </body>
 </html>
