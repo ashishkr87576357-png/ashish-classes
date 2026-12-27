@@ -526,5 +526,45 @@ setInterval(()=>{
   }
 },700);
   </script>
-</body>
+  <style>
+#splash{position:fixed;inset:0;background:white;z-index:500;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s}
+#splashLogo{width:260px;height:175px;overflow:hidden;animation:grow 1.4s ease-out forwards,corner .9s ease-in-out 1.7s forwards}
+#splashLogo img{width:260px;display:block}
+@keyframes grow{0%{transform:scale(.01);border-radius:50%;opacity:0}60%{opacity:1}100%{transform:scale(1);border-radius:0;opacity:1}}
+@keyframes corner{to{transform:translate(calc(-50vw + 75px),calc(-50vh + 80px)) scale(.32)}}
+#splashName{font-size:42px;font-weight:900;margin-top:18px;min-height:52px}
+#splashName .l{color:#0039a6}#splashName .b{color:#00a651}
+#splashTag{color:#555;letter-spacing:3px;font-size:13px;opacity:0;transition:opacity .8s}
+</style>
+<div id="splash">
+  <div id="splashLogo"><img src="IMG-20261227-WA4171.jpg" alt="Learner Babu"></div>
+  <div id="splashName"></div>
+  <div id="splashTag">SEEKHO • SAMJHO • BADHO</div>
+</div>
+<script>
+(function(){
+  let fav=document.createElement("link");
+  fav.rel="icon";fav.href="IMG-20261227-WA4171.jpg";
+  document.head.appendChild(fav);
+  let name=document.getElementById("splashName");
+  let text="Learner Babu",i=0;
+  setTimeout(function type(){
+    if(i<text.length){
+      let s=document.createElement("span");
+      s.className=i<7?"l":"b";
+      s.innerText=text[i++];
+      name.appendChild(s);
+      setTimeout(type,110);
+    }else{
+      document.getElementById("splashTag").style.opacity=1;
+      setTimeout(()=>{
+        let sp=document.getElementById("splash");
+        sp.style.opacity=0;
+        setTimeout(()=>sp.remove(),650);
+      },900);
+    }
+  },2700);
+})();
+</script>
+</body>TV
 </html>
