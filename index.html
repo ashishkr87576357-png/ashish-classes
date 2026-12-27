@@ -625,5 +625,67 @@ setInterval(()=>{
   },1500);
 })();
 </script>
+  <style>
+#splash,#splash2,#splash3{display:none!important}
+#splash4{position:fixed;inset:0;background:white;z-index:800;transition:opacity .6s}
+#s4logo{position:absolute;left:50%;top:42%;width:270px;transform:translate(-50%,-50%) scale(.01);border-radius:50%;opacity:0;transition:all 1.2s ease-in-out}
+#s4name{position:absolute;left:52%;top:42%;transform:translateY(-50%);font-size:36px;font-weight:900;white-space:nowrap;transition:all 1.2s ease-in-out}
+#s4name .l{color:#0039a6}#s4name .b{color:#00a651}
+#s4tag{position:absolute;left:18px;top:172px;color:#555;letter-spacing:2px;font-size:12px;opacity:0;transition:opacity .8s;white-space:nowrap}
+</style>
+<div id="splash4">
+  <img id="s4logo" src="IMG-20261227-WA4171.jpg" alt="Learner Babu">
+  <div id="s4name"></div>
+  <div id="s4tag">SEEKHO • SAMJHO • BADHO</div>
+</div>
+<script>
+(function(){
+  let logo=document.getElementById("s4logo");
+  let name=document.getElementById("s4name");
+
+  // 1) Center se boond -> ekdam bada logo
+  setTimeout(()=>{
+    logo.style.transform="translate(-50%,-50%) scale(1)";
+    logo.style.borderRadius="0";
+    logo.style.opacity=1;
+  },100);
+
+  // 2) Logo side me ghisakta jayega, naam bagal me likha jayega
+  setTimeout(()=>{
+    logo.style.left="27%";
+    logo.style.width="170px";
+    let text="Learner Babu",i=0;
+    setTimeout(function type(){
+      if(i<text.length){
+        let s=document.createElement("span");
+        s.className=i<7?"l":"b";
+        s.innerText=text[i++];
+        name.appendChild(s);
+        setTimeout(type,140);
+      }else{
+        // 3) Logo upar, naam just uske neeche
+        setTimeout(()=>{
+          logo.style.left="16px";
+          logo.style.top="12px";
+          logo.style.width="115px";
+          logo.style.transform="none";
+          name.style.left="16px";
+          name.style.top="132px";
+          name.style.transform="none";
+          name.style.fontSize="32px";
+          setTimeout(()=>{
+            document.getElementById("s4tag").style.opacity=1;
+            setTimeout(()=>{
+              let sp=document.getElementById("splash4");
+              sp.style.opacity=0;
+              setTimeout(()=>sp.remove(),650);
+            },1100);
+          },1300);
+        },500);
+      }
+    },500);
+  },1500);
+})();
+</script>
 </body>
 </html>
