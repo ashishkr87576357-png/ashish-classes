@@ -5,49 +5,117 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LEARNER BABU</title>
 <style>
-body{font-family:Arial,sans-serif;margin:0;background:#f4f6ff;text-align:center}
-header{background:#4b2ee5;color:white;padding:30px 15px}
-h1{margin:0;font-size:34px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:20px}
-button{background:white;color:#4b2ee5;border:0;font-size:20px;font-weight:bold;padding:22px 5px;border-radius:16px;box-shadow:0 3px 10px #ccc}
-#subjects{display:none;padding:10px 20px 30px}
-#subjects button{background:#4b2ee5;color:white;width:100%;margin:7px 0}
-footer{padding:20px;color:#555}
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#f2f5ff;color:#172554;padding-bottom:75px}
+header{background:linear-gradient(135deg,#0039a6,#0066ff);color:white;padding:18px 16px 22px;border-radius:0 0 24px 24px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:900}
+.logo span{color:#ffd60a}
+.bell{background:#ffffff2b;padding:9px 11px;border-radius:50%}
+.tag{opacity:.9;margin:5px 0 15px}
+.search{background:white;border-radius:14px;padding:14px;color:#777;font-size:16px}
+.banner{margin:16px;background:linear-gradient(135deg,#ff7a00,#ffb300);color:white;padding:22px;border-radius:20px;box-shadow:0 8px 20px #0002}
+.banner h2{margin:0;font-size:27px}
+.banner p{margin:7px 0 14px}
+.banner button{background:white;color:#e65100;border:0;padding:10px 18px;border-radius:20px;font-weight:bold}
+.section{padding:4px 16px}
+.section h2{font-size:21px;margin:14px 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.card{background:white;border-radius:18px;padding:18px 12px;box-shadow:0 4px 14px #0001;text-align:center;border:0}
+.icon{font-size:36px}
+.card b{display:block;font-size:19px;margin-top:7px;color:#0039a6}
+.card small{color:#666}
+#subjects,#study{display:none}
+.subject{width:100%;background:white;border:0;border-radius:16px;padding:17px;margin:8px 0;text-align:left;font-size:19px;font-weight:bold;box-shadow:0 4px 12px #0001;color:#172554}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.tab{background:#0039a6;color:white;border:0;border-radius:15px;padding:18px 4px;font-size:17px;font-weight:bold}
+.note{background:white;border-radius:16px;padding:18px;margin-top:14px;box-shadow:0 4px 12px #0001}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;display:grid;grid-template-columns:repeat(4,1fr);padding:10px 0;box-shadow:0 -3px 15px #0002;text-align:center;font-size:13px}
+nav b{color:#0039a6}
 </style>
 </head>
 <body>
+
 <header>
-<h1>🎓 LEARNER BABU</h1>
-<p>Class 1 se 12 tak - Video, Notes aur Test</p>
-</header>
-<h2>Apni Class Chuno 👇</h2>
-<div class="grid" id="classes"></div>
-<div id="subjects">
-<h2 id="title"></h2>
-<button>📐 Maths</button>
-<button>🔬 Science</button>
-<button>📖 English</button>
-<button>📚 Hindi</button>
-<button>🌍 Social Science</button>
-<button>🕉️ Sanskrit</button>
+<div class="top">
+<div class="logo">🎓 LEARNER <span>BABU</span></div>
+<div class="bell">🔔</div>
 </div>
-<footer>Padho, Samjho, Aage Badho 🚀</footer>
+<p class="tag">Padho, Samjho, Aage Badho 🚀</p>
+<div class="search">🔍 Class ya Subject khojo...</div>
+</header>
+
+<div class="banner">
+<h2>Class 1 se 12 tak</h2>
+<p>Video, Notes aur Test bilkul FREE!</p>
+<button onclick="document.getElementById('classes').scrollIntoView({behavior:'smooth'})">Padhai Shuru Karo ▶</button>
+</div>
+
+<div class="section" id="classes">
+<h2>📚 Apni Class Chuno</h2>
+<div class="grid" id="classGrid"></div>
+</div>
+
+<div class="section" id="subjects">
+<h2 id="subjectTitle"></h2>
+<div id="subjectList"></div>
+</div>
+
+<div class="section" id="study">
+<h2 id="studyTitle"></h2>
+<div class="tabs">
+<button class="tab" onclick="showMsg('🎥 Video jald aa raha hai!')">🎥<br>Video</button>
+<button class="tab" onclick="showMsg('📝 Notes jald aa rahe hain!')">📝<br>Notes</button>
+<button class="tab" onclick="showMsg('✅ Test jald aa raha hai!')">✅<br>Test</button>
+</div>
+<div class="note" id="msg">Upar Video, Notes ya Test dabao 👆</div>
+</div>
+
+<nav>
+<div><b>🏠<br>Home</b></div>
+<div>📚<br>Courses</div>
+<div>✅<br>Test</div>
+<div>👤<br>Profile</div>
+</nav>
+
 <script>
+let selectedClass="";
+const subjects=[
+["📐","Maths"],["🔬","Science"],["📖","English"],
+["📚","Hindi"],["🌍","Social Science"],["🕉️","Sanskrit"]
+];
 for(let i=1;i<=12;i++){
-let b=document.createElement('button');
-b.innerText='Class '+i;
+let b=document.createElement("button");
+b.className="card";
+b.innerHTML=`<div class="icon">${i<=5?"🎒":i<=10?"📘":"🎯"}</div><b>Class ${i}</b><small>Video • Notes • Test</small>`;
 b.onclick=function(){
-document.getElementById('subjects').style.display='block';
-document.getElementById('title').innerText='Class '+i+' ke Subject 👇';
-document.getElementById('subjects').scrollIntoView({behavior:'smooth'});
+selectedClass=i;
+document.getElementById("subjects").style.display="block";
+document.getElementById("study").style.display="none";
+document.getElementById("subjectTitle").innerText="Class "+i+" ke Subject 👇";
+let list=document.getElementById("subjectList");
+list.innerHTML="";
+subjects.forEach(function(s){
+let sb=document.createElement("button");
+sb.className="subject";
+sb.innerText=s[0]+"  "+s[1]+"   ›";
+sb.onclick=function(){
+document.getElementById("study").style.display="block";
+document.getElementById("studyTitle").innerText="Class "+selectedClass+" • "+s[1];
+document.getElementById("msg").innerText="Upar Video, Notes ya Test dabao 👆";
+document.getElementById("study").scrollIntoView({behavior:"smooth"});
 };
-document.getElementById('classes').appendChild(b);
+list.appendChild(sb);
+});
+document.getElementById("subjects").scrollIntoView({behavior:"smooth"});
+};
+document.getElementById("classGrid").appendChild(b);
 }
+function showMsg(text){document.getElementById("msg").innerText=text;}
 </script>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-
 const firebaseConfig = {
   apiKey: "AIzaSyDNnm7Y2WlNWkbIH8pA242n3yNEUkIs23I",
   authDomain: "learner-babu.firebaseapp.com",
@@ -57,7 +125,6 @@ const firebaseConfig = {
   appId: "1:177811487216:web:9b2e9ea03dbeda7d7a4535",
   measurementId: "G-9VV1SBG2RE"
 };
-
 const app = initializeApp(firebaseConfig);
 console.log("Firebase jud gaya!");
 </script>
