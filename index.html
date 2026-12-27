@@ -710,5 +710,56 @@ setInterval(()=>{
   },4000);
 })();
 </script>
+  <style>
+#splash,#splash2,#splash3,#splash4,#splash5,#splash6,#splash7,#splash8,#splash9{display:none!important}
+#splash10{position:fixed;inset:0;background:white;z-index:1400;display:flex;align-items:center;justify-content:center;transition:opacity .6s}
+#s10wrap{position:relative;width:340px;height:340px;max-width:92vw;max-height:92vw}
+#s10logo{position:absolute;left:50%;top:50%;width:270px;max-width:78vw;transform:translate(-50%,-50%) scale(.01);border-radius:50%;opacity:0;transition:all 1.2s ease-out}
+.dot{position:absolute;width:9px;height:9px;border-radius:50%;opacity:0;animation:timtim 1s ease-in-out infinite}
+@keyframes timtim{
+  0%,100%{opacity:0;transform:scale(.4)}
+  50%{opacity:1;transform:scale(1.3)}
+}
+</style>
+<div id="splash10">
+  <div id="s10wrap">
+    <img id="s10logo" src="IMG-20261227-WA4171.jpg" alt="Learner Babu">
+  </div>
+</div>
+<script>
+(function(){
+  let logo=document.getElementById("s10logo");
+  let wrap=document.getElementById("s10wrap");
+  let rang=["#0039a6","#00a651","#ffd60a","#ff7b00"];
+
+  setTimeout(()=>{
+    logo.style.transform="translate(-50%,-50%) scale(1)";
+    logo.style.borderRadius="0";
+    logo.style.opacity=1;
+  },100);
+
+  // Logo ke chaaron bagal dot banao
+  setTimeout(()=>{
+    let size=wrap.offsetWidth;
+    let beech=size/2, doori=size/2-8;
+    for(let i=0;i<28;i++){
+      let kon=(i/28)*2*Math.PI;
+      let d=document.createElement("div");
+      d.className="dot";
+      d.style.left=(beech+doori*Math.cos(kon)-4)+"px";
+      d.style.top=(beech+doori*Math.sin(kon)-4)+"px";
+      d.style.background=rang[i%4];
+      d.style.animationDelay=(i*0.09)+"s";
+      wrap.appendChild(d);
+    }
+  },900);
+
+  setTimeout(()=>{
+    let sp=document.getElementById("splash10");
+    sp.style.opacity=0;
+    setTimeout(()=>sp.remove(),650);
+  },8000);
+})();
+</script>
 </body>
 </html>
