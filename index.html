@@ -190,69 +190,132 @@ document.getElementById("hello").innerText=user?
 });
 </script>
   <script type="module">
-import{getApps,getApp}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import{getAuth,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import{getApp}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import{getAuth,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import{getFirestore,collection,addDoc,deleteDoc,doc,setDoc,updateDoc,onSnapshot,serverTimestamp}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 const OWNER="ashishkr87576357@gmail.com";
-let courses=JSON.parse(localStorage.getItem("lb_courses")||"[]");
+const app=getApp(),auth=getAuth(app),db=getFirestore(app);
+let courses=[],teachers=[],students=[],me=null;
 
 let box=document.createElement("div");
-box.style.cssText="padding:16px;padding-bottom:90px";
-box.innerHTML="<h2>🎓 Hamare Courses</h2><div id='courseList'></div>";
+box.style.cssText="padding:16px;padding-bottom:100px;text-align:left";
+box.innerHTML="<h2>🎓 Hamare Courses</h2><div id='courseList'></div><h2>👨‍🏫 Hamare Teachers</h2><div id='teacherList'></div>";
 document.body.appendChild(box);
 
 let panel=document.createElement("div");
-panel.style.cssText="display:none;position:fixed;inset:0;background:#f2f5ff;z-index:99;padding:18px;overflow:auto";
+panel.style.cssText="display:none;position:fixed;inset:0;background:#f2f5ff;z-index:99;padding:16px;overflow:auto;text-align:left";
 panel.innerHTML=`
 <h2>👑 Owner Panel</h2>
-<p>Sirf tumhe dikhta hai bhai.</p>
-<input id="cName" placeholder="Course ka naam, jaise Class 10 Maths" style="width:100%;padding:14px;margin:6px 0;border-radius:12px;border:2px solid #ccc">
-<input id="cPrice" type="number" placeholder="Price ₹, FREE ke liye 0" style="width:100%;padding:14px;margin:6px 0;border-radius:12px;border:2px solid #ccc">
-<button id="addCourse" style="width:100%;padding:15px;background:#00a651;color:white;border:0;border-radius:12px;font-size:17px;font-weight:bold">➕ Course Add Karo</button>
-<div id="ownerList" style="margin-top:16px"></div>
-<button id="closePanel" style="width:100%;padding:15px;margin-top:16px;background:#0039a6;color:white;border:0;border-radius:12px;font-weight:bold">← Wapas Jao</button>`;
+<div style="display:flex;gap:10px">
+<button id="tabStudy" style="flex:1;padding:15px;background:#0039a6;color:white;border:0;border-radius:12px;font-weight:bold">📚 Study Section</button>
+<button id="tabHandle" style="flex:1;padding:15px;background:white;color:#0039a6;border:2px solid #0039a6;border-radius:12px;font-weight:bold">🛠️ Handle System</button>
+</div>
+
+<div id="studySec">
+<h3>➕ Course Add Karo</h3>
+<input id="cName" placeholder="Course naam: Class 10 Maths" style="width:100%;padding:13px;margin:5px 0;border-radius:11px;border:2px solid #ccc;box-sizing:border-box">
+<input id="cPrice" type="number" placeholder="Price ₹ (FREE = 0)" style="width:100%;padding:13px;margin:5px 0;border-radius:11px;border:2px solid #ccc;box-sizing:border-box">
+<button id="addCourse" style="width:100%;padding:14px;background:#00a651;color:white;border:0;border-radius:11px;font-weight:bold">Course Add Karo</button>
+<div id="ownerCourses"></div>
+<h3>👨‍🏫 Teacher Add Karo</h3>
+<input id="tName" placeholder="Teacher ka naam" style="width:100%;padding:13px;margin:5px 0;border-radius:11px;border:2px solid #ccc;box-sizing:border-box">
+<input id="tSub" placeholder="Subject: Maths" style="width:100%;padding:13px;margin:5px 0;border-radius:11px;border:2px solid #ccc;box-sizing:border-box">
+<button id="addTeacher" style="width:100%;padding:14px;background:#7b2ff7;color:white;border:0;border-radius:11px;font-weight:bold">Teacher Add Karo</button>
+<div id="ownerTeachers"></div>
+</div>
+
+<div id="handleSec" style="display:none">
+<h3>🛠️ Handle System</h3>
+<div id="stats" style="background:white;padding:15px;border-radius:14px"></div>
+<input id="searchStu" placeholder="🔍 Student ka naam ya email khojo" style="width:100%;padding:13px;margin:12px 0;border-radius:11px;border:2px solid #ccc;box-sizing:border-box">
+<div id="studentList"></div>
+</div>
+
+<button id="closePanel" style="width:100%;padding:15px;margin:18px 0;background:#0039a6;color:white;border:0;border-radius:12px;font-weight:bold">← Wapas Jao</button>`;
 document.body.appendChild(panel);
 
 let btn=document.createElement("button");
 btn.innerText="👑 Owner";
-btn.style.cssText="display:none;position:fixed;top:14px;right:14px;z-index:98;background:#ffd60a;border:0;padding:11px 16px;border-radius:25px;font-weight:bold;box-shadow:0 3px 10px #0003";
+btn.style.cssText="display:none;position:fixed;top:14px;right:14px;z-index:98;background:#ffd60a;border:0;padding:11px 16px;border-radius:25px;font-weight:bold";
 document.body.appendChild(btn);
 btn.onclick=()=>panel.style.display="block";
 panel.querySelector("#closePanel").onclick=()=>panel.style.display="none";
 
-function save(){localStorage.setItem("lb_courses",JSON.stringify(courses));render();}
+let ts=panel.querySelector("#tabStudy"),th=panel.querySelector("#tabHandle");
+ts.onclick=()=>{panel.querySelector("#studySec").style.display="block";panel.querySelector("#handleSec").style.display="none";ts.style.background="#0039a6";ts.style.color="white";th.style.background="white";th.style.color="#0039a6";};
+th.onclick=()=>{panel.querySelector("#studySec").style.display="none";panel.querySelector("#handleSec").style.display="block";th.style.background="#0039a6";th.style.color="white";ts.style.background="white";ts.style.color="#0039a6";};
+
+function card(html){let d=document.createElement("div");d.style.cssText="background:white;padding:15px;border-radius:15px;margin:10px 0;box-shadow:0 3px 10px #0001";d.innerHTML=html;return d;}
+function delBtn(fn){let b=document.createElement("button");b.innerText="🗑️ Delete";b.style.cssText="background:#e53935;color:white;border:0;padding:8px 12px;border-radius:10px;float:right";b.onclick=fn;return b;}
+
 function render(){
-let list=document.getElementById("courseList");
-list.innerHTML=courses.length?"":"<p>Abhi koi course nahi hai.</p>";
-let ol=document.getElementById("ownerList");ol.innerHTML="<h3>Tumhare Courses</h3>";
-courses.forEach((c,i)=>{
-list.innerHTML+=`<div style="background:white;padding:16px;border-radius:16px;margin:10px 0;box-shadow:0 3px 10px #0001">
-<b style="font-size:18px">${c.name}</b><br>
-<span style="color:#00a651;font-weight:bold">${c.price>0?"₹"+c.price:"FREE"}</span></div>`;
-let d=document.createElement("div");
-d.style.cssText="background:white;padding:14px;border-radius:14px;margin:8px 0";
-d.innerHTML=`<b>${c.name}</b> - ${c.price>0?"₹"+c.price:"FREE"} `;
-let del=document.createElement("button");
-del.innerText="🗑️ Delete";
-del.style.cssText="background:#e53935;color:white;border:0;padding:8px 12px;border-radius:10px;float:right";
-del.onclick=()=>{if(confirm("Course delete kar dein?")){courses.splice(i,1);save();}};
-d.appendChild(del);ol.appendChild(d);
+let cl=document.getElementById("courseList");cl.innerHTML=courses.length?"":"<p>Abhi koi course nahi hai.</p>";
+let oc=document.getElementById("ownerCourses");oc.innerHTML="<h4>Tumhare Courses</h4>";
+courses.forEach(c=>{
+cl.appendChild(card(`<b style="font-size:18px">📚 ${c.name}</b><br><span style="color:#00a651;font-weight:bold">${c.price>0?"₹"+c.price:"FREE"}</span>`));
+let d=card(`<b>${c.name}</b><br>${c.price>0?"₹"+c.price:"FREE"}`);
+d.appendChild(delBtn(async()=>{if(confirm("Course delete kar dein?"))await deleteDoc(doc(db,"courses",c.id));}));
+oc.appendChild(d);
+});
+let tl=document.getElementById("teacherList");tl.innerHTML=teachers.length?"":"<p>Abhi koi teacher nahi hai.</p>";
+let ot=document.getElementById("ownerTeachers");ot.innerHTML="<h4>Tumhare Teachers</h4>";
+teachers.forEach(t=>{
+tl.appendChild(card(`<b style="font-size:18px">👨‍🏫 ${t.name}</b><br>${t.subject||""}`));
+let d=card(`<b>${t.name}</b><br>${t.subject||""}`);
+d.appendChild(delBtn(async()=>{if(confirm("Teacher delete kar dein?"))await deleteDoc(doc(db,"teachers",t.id));}));
+ot.appendChild(d);
+});
+renderStudents();
+}
+function renderStudents(){
+let q=(document.getElementById("searchStu")?.value||"").toLowerCase();
+document.getElementById("stats").innerHTML=`<b style="font-size:20px">👥 Kul Students: ${students.length}</b><br>📚 Kul Courses: ${courses.length} &nbsp; 👨‍🏫 Teachers: ${teachers.length}`;
+let sl=document.getElementById("studentList");sl.innerHTML="";
+students.filter(s=>((s.name||"")+(s.email||"")).toLowerCase().includes(q)).forEach(s=>{
+let d=card(`<b style="font-size:17px">🎓 ${s.name||"Student"}</b> ${s.blocked?"<span style='color:red;font-weight:bold'>🚫 BLOCKED</span>":""}<br>📧 ${s.email||""}<br>🏫 Class: ${s.class||"-"} &nbsp; 📱 ${s.mobile||"-"}`);
+let b=document.createElement("button");
+b.innerText=s.blocked?"✅ Unblock":"🚫 Block";
+b.style.cssText="background:#ff9800;color:white;border:0;padding:8px 12px;border-radius:10px;margin-top:8px";
+b.onclick=async()=>await updateDoc(doc(db,"users",s.id),{blocked:!s.blocked});
+d.appendChild(b);
+d.appendChild(delBtn(async()=>{if(confirm("Student ki jaankari hata dein?"))await deleteDoc(doc(db,"users",s.id));}));
+sl.appendChild(d);
+});
+if(!sl.innerHTML)sl.innerHTML="<p>Koi student nahi mila.</p>";
+}
+panel.querySelector("#searchStu").oninput=renderStudents;
+
+panel.querySelector("#addCourse").onclick=async()=>{
+let name=document.getElementById("cName").value.trim();
+if(!name)return alert("Course ka naam likho");
+await addDoc(collection(db,"courses"),{name,price:Number(document.getElementById("cPrice").value||0),time:serverTimestamp()});
+document.getElementById("cName").value="";document.getElementById("cPrice").value="";
+alert("🎉 Course add ho gaya, ab sab students ko dikhega!");
+};
+panel.querySelector("#addTeacher").onclick=async()=>{
+let name=document.getElementById("tName").value.trim();
+if(!name)return alert("Teacher ka naam likho");
+await addDoc(collection(db,"teachers"),{name,subject:document.getElementById("tSub").value.trim(),time:serverTimestamp()});
+document.getElementById("tName").value="";document.getElementById("tSub").value="";
+alert("🎉 Teacher add ho gaya!");
+};
+
+onSnapshot(collection(db,"courses"),s=>{courses=s.docs.map(d=>({id:d.id,...d.data()}));render();});
+onSnapshot(collection(db,"teachers"),s=>{teachers=s.docs.map(d=>({id:d.id,...d.data()}));render();});
+
+onAuthStateChanged(auth,async user=>{
+me=user;
+let isOwner=user&&user.email===OWNER;
+btn.style.display=isOwner?"block":"none";
+if(!isOwner)panel.style.display="none";
+if(user){
+await setDoc(doc(db,"users",user.uid),{name:user.displayName||"Student",email:user.email,lastLogin:serverTimestamp()},{merge:true});
+onSnapshot(doc(db,"users",user.uid),async s=>{
+if(s.exists()&&s.data().blocked&&!isOwner){alert("🚫 Tumhara account Owner ne block kar diya hai.");await signOut(auth);}
 });
 }
-panel.querySelector("#addCourse").onclick=()=>{
-let name=document.getElementById("cName").value.trim();
-let price=document.getElementById("cPrice").value||0;
-if(!name){alert("Course ka naam likho");return;}
-courses.push({name,price});save();
-document.getElementById("cName").value="";
-document.getElementById("cPrice").value="";
-alert("🎉 Course add ho gaya!");
-};
-render();
-
-onAuthStateChanged(getAuth(getApp()),user=>{
-btn.style.display=(user&&user.email===OWNER)?"block":"none";
-if(!user||user.email!==OWNER)panel.style.display="none";
+if(isOwner)onSnapshot(collection(db,"users"),s=>{students=s.docs.map(d=>({id:d.id,...d.data()}));renderStudents();});
 });
   </script>
 </body>
