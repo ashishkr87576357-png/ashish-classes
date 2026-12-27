@@ -44,5 +44,22 @@ document.getElementById('subjects').scrollIntoView({behavior:'smooth'});
 document.getElementById('classes').appendChild(b);
 }
 </script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDNnm7Y2WlNWkbIH8pA242n3yNEUkIs23I",
+  authDomain: "learner-babu.firebaseapp.com",
+  projectId: "learner-babu",
+  storageBucket: "learner-babu.firebasestorage.app",
+  messagingSenderId: "177811487216",
+  appId: "1:177811487216:web:9b2e9ea03dbeda7d7a4535",
+  measurementId: "G-9VV1SBG2RE"
+};
+
+const app = initializeApp(firebaseConfig);
+console.log("Firebase jud gaya!");
+</script>
 </body>
 </html>
