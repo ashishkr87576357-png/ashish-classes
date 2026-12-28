@@ -1268,5 +1268,26 @@ function fLogout(){
   setTimeout(puranaHatao,800);
 })();
 </script>
+<script>
+(function(){
+  function hatao(){
+    document.querySelectorAll("input").forEach(function(inp){
+      if(inp.closest("#finalAuth")) return;
+      let ph=(inp.placeholder||"").toLowerCase();
+      if(ph.includes("mobile") || ph.includes("password")){
+        let dabba=inp.closest("section") || inp.parentElement;
+        while(dabba && dabba.parentElement!==document.body &&
+              dabba.querySelectorAll("input").length<3){
+          dabba=dabba.parentElement;
+        }
+        if(dabba && !dabba.closest("#finalAuth")) dabba.remove();
+      }
+    });
+  }
+  hatao();
+  let t=setInterval(hatao,1000);
+  setTimeout(function(){clearInterval(t);},6000);
+})();
+</script>
 </body>
 </html>
