@@ -1302,5 +1302,11 @@ setInterval(function(){
   });
 },500);
         </script>
+  <script>
+setInterval(function(){
+  var m=document.getElementById("mNum");
+  if(m && m.parentElement) m.parentElement.remove();
+},300);
+  </script>
 </body>
 </html>
