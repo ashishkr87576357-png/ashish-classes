@@ -1287,7 +1287,20 @@ function fLogout(){
   hatao();
   let t=setInterval(hatao,1000);
   setTimeout(function(){clearInterval(t);},6000);
-})();
+})()
 </script>
+  <style>
+#finalAuth{z-index:99999!important}
+</style>
+<script>
+setInterval(function(){
+  document.querySelectorAll(".screen,section").forEach(function(s){
+    if(s.id!=="finalAuth" && !s.closest("#finalAuth") &&
+       (s.innerText||"").includes("Mobile Number se Login")){
+      s.style.display="none";
+    }
+  });
+},500);
+        </script>
 </body>
 </html>
