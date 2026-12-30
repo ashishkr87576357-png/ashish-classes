@@ -1,60 +1,23 @@
 
-   <!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8">
+<!DOCTYPE html>
+<html><head>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Learners</title><style>
-*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#eef3ff;color:#16233f}
-header{background:#123a8f;color:#fff;text-align:center;padding:18px}
-header img{width:130px;height:130px;object-fit:contain;background:#fff;border-radius:50%;padding:6px}
-h1{margin:6px 0 0;letter-spacing:3px}.wrap{max-width:520px;margin:auto;padding:14px}
-.card{background:#fff;border-radius:16px;padding:16px;margin:14px 0;box-shadow:0 3px 12px #0002}
-input,select,textarea,button{width:100%;padding:13px;margin:7px 0;border:1px solid #bbb;border-radius:10px;font-size:16px}
-button{background:#f59e0b;color:#fff;border:0;font-weight:bold}.blue{background:#123a8f}.red{background:#dc2626;width:auto;padding:8px 12px}
-.row{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding:10px 0}
-.hide{display:none}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.num{font-size:28px;font-weight:bold;color:#123a8f}
+<title>Learners</title>
+<style>
+body{font-family:Arial;background:#123a8f;text-align:center;margin:0;padding:20px}
+img{width:160px;height:160px;object-fit:contain;background:#fff;border-radius:50%}
+h1{color:#fff;letter-spacing:4px}
+.box{background:#fff;border-radius:16px;padding:16px;max-width:400px;margin:auto}
+input,select,button{width:92%;padding:13px;margin:7px 0;font-size:16px;border-radius:10px;border:1px solid #bbb}
+button{background:#f59e0b;color:#fff;border:0;font-weight:bold}
 </style></head><body>
-<header><img src="IMG-20261230-WA0060.webp" alt="Learners Logo"><h1>LEARNERS</h1><p>Padho • Samjho • Aage Badho</p></header>
-<div class="wrap">
-<div class="card" id="loginBox"><h2>Login</h2>
-<select id="role"><option value="student">Student</option><option value="teacher">Teacher</option><option value="owner">Owner</option></select>
-<input id="name" placeholder="Apna naam (Student ke liye)">
-<input id="mobile" placeholder="Mobile number" inputmode="numeric">
-<input id="pass" type="password" placeholder="Password (Student ke liye khali chhodo)">
-<select id="cls"><option>Class 6</option><option>Class 7</option><option>Class 8</option><option>Class 9</option><option>Class 10</option><option>Class 11</option><option>Class 12</option></select>
-<button onclick="login()">Login Karo</button><p id="msg"></p></div>
-
-<div class="card"><h2>Notice</h2><div id="notices"></div></div>
-<div class="card"><h2>Hamare Courses</h2><p>📚 Class 6–10: Maths, Science, English, SST</p><p>🎓 Class 11–12: Physics, Chemistry, Maths, Biology</p><p>🏆 Board Exam Special Batch</p></div>
-
-<div id="owner" class="hide">
-<div class="grid"><div class="card"><div class="num" id="tCount">0</div>Teachers</div><div class="card"><div class="num" id="sCount">0</div>Students</div></div>
-<div class="card"><h2>👑 Owner Control Panel</h2><h3>Teacher Add Karo</h3>
-<input id="tName" placeholder="Teacher ka naam"><input id="tMobile" placeholder="Teacher mobile">
-<input id="tPass" placeholder="Teacher password"><input id="tSub" placeholder="Subject (Maths)">
-<button class="blue" onclick="addTeacher()">Teacher Add Karo</button><h3>Teachers List</h3><div id="tList"></div></div>
-<div class="card"><h3>Notice Daalo</h3><textarea id="nText" placeholder="Notice likho"></textarea>
-<button class="blue" onclick="addNotice()">Notice Daalo</button></div>
-<div class="card"><h3>Students List</h3><div id="sList"></div></div>
+<img src="IMG-20261230-WA0060.webp">
+<h1>LEARNERS</h1>
+<div class="box">
+<h2>Login</h2>
+<select><option>Student</option><option>Teacher</option><option>Owner</option></select>
+<input placeholder="Mobile number">
+<input type="password" placeholder="Password">
+<button onclick="alert('Login button kaam kar raha hai!')">Login Karo</button>
 </div>
-
-<div id="dash" class="card hide"><h2 id="welcome"></h2><p id="dashText"></p>
-<button class="blue" onclick="location.reload()">Logout</button></div>
-</div><script>
-let db=JSON.parse(localStorage.getItem("learnersDB")||'{"teachers":[],"students":[],"notices":["Learners me aapka swagat hai!"]}');
-function save(){localStorage.setItem("learnersDB",JSON.stringify(db));render()}
-function render(){
-notices.innerHTML=db.notices.map((n,i)=>`<div class="row"><span>📌 ${n}</span></div>`).join("")||"Koi notice nahi";
-tCount.textContent=db.teachers.length;sCount.textContent=db.students.length;
-tList.innerHTML=db.teachers.map((t,i)=>`<div class="row"><span><b>${t.name}</b><br>${t.sub} • ${t.mobile}</span><button class="red" onclick="db.teachers.splice(${i},1);save()">Delete</button></div>`).join("")||"Abhi koi teacher nahi";
-sList.innerHTML=db.students.map((s,i)=>`<div class="row"><span><b>${s.name}</b><br>${s.cls} • ${s.mobile}</span><button class="red" onclick="db.students.splice(${i},1);save()">Delete</button></div>`).join("")||"Abhi koi student nahi";}
-function login(){let r=role.value,m=mobile.value.trim(),p=pass.value;
-if(r=="owner"){if(m=="9999999999"&&p=="owner123"){owner.classList.remove("hide");loginBox.classList.add("hide");window.scrollTo(0,400)}else msg.textContent="Owner mobile/password galat hai";return}
-if(r=="teacher"){let t=db.teachers.find(x=>x.mobile==m&&x.pass==p);if(!t){msg.textContent="Teacher nahi mila, Owner se add karwao";return}
-welcome.textContent="Namaste, "+t.name+" Sir/Ma'am";dashText.textContent="Subject: "+t.sub+" | Upar Notice section me sab suchna milegi.";dash.classList.remove("hide");loginBox.classList.add("hide");return}
-if(!name.value||m.length<10){msg.textContent="Naam aur sahi mobile daalo";return}
-if(!db.students.find(x=>x.mobile==m))db.students.push({name:name.value,mobile:m,cls:cls.value});
-save();welcome.textContent="Welcome, "+name.value;dashText.textContent=cls.value+" | Upar Notice aur Courses dekho.";dash.classList.remove("hide");loginBox.classList.add("hide")}
-function addTeacher(){if(!tName.value||!tMobile.value||!tPass.value)return alert("Teacher ka naam, mobile, password daalo");
-db.teachers.push({name:tName.value,mobile:tMobile.value,pass:tPass.value,sub:tSub.value||"General"});tName.value=tMobile.value=tPass.value=tSub.value="";save();alert("Teacher add ho gaya")}
-function addNotice(){if(!nText.value)return;db.notices.unshift(nText.value);nText.value="";save()}
-render();
-</script></body></html>
+</body></html>   
