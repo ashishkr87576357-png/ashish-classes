@@ -291,4 +291,29 @@ linkP.innerHTML=`If you have no any account?
 <br><br>
 <a href="#" onclick="forgot();return false" style="color:#dc2626;font-weight:bold;text-decoration:none">Forget Password?</a>`;
   </script>
+  <script>
+let city=document.createElement("input");city.id="rCity";city.placeholder="City";
+let state=document.createElement("input");state.id="rState";state.placeholder="State";
+reg.insertBefore(city,rPin);reg.insertBefore(state,rPin);
+document.querySelector("#reg button").addEventListener("click",function(){
+setTimeout(function(){let u=users();if(u.length){u[u.length-1].city=rCity.value;u[u.length-1].state=rState.value;
+localStorage.setItem("users",JSON.stringify(u))}},100)});
+selCourse.parentElement.style.display="none";
+let cards=document.createElement("div");
+let opts=[["🏫","Class 1 to 12"],["💼","Job Preparation Exam"],["⭐","Special Batch"],["📚","All Courses"]];
+cards.innerHTML="<h3>Apna Option Chuno</h3>"+opts.map(o=>
+`<div onclick="showCourses('${o[1]}')" style="background:linear-gradient(90deg,#00a2ff,#7dd3fc);color:#fff;font-weight:bold;font-size:18px;padding:18px;border-radius:14px;margin:10px 0;cursor:pointer">${o[0]} ${o[1]}</div>`).join("")
++"<div id='courseList'></div>";
+spanel.insertBefore(cards,spanel.lastElementChild);
+function showCourses(cat){
+let list=(DB.Courses||[]).filter(c=>c.on&&(cat=="All Courses"||(c.b||"").includes(cat.split(" ")[0])));
+courseList.innerHTML="<h3>"+cat+"</h3>"+(list.map(c=>`<p style="background:#e0f2fe;padding:12px;border-radius:12px"><b>${c.a}</b><br>${c.b}</p>`).join("")||"<p>Abhi isme course nahi hai. Owner/Admin jald add karenge.</p>")}
+  </script><script>
+document.querySelectorAll("#spanel div").forEach(function(d){
+if(d.textContent.includes("Class 1 to 12"))d.style.background="linear-gradient(90deg,#dc2626,#f87171)";
+if(d.textContent.includes("Job Preparation")){d.style.background="linear-gradient(90deg,#eab308,#fde047)";d.style.color="#333"}
+if(d.textContent.includes("Special Batch"))d.style.background="linear-gradient(90deg,#ea580c,#fb923c)";
+if(d.textContent.includes("All Courses"))d.style.background="linear-gradient(90deg,#db2777,#f9a8d4)";
+});
+  </script>
 </body></html>   
