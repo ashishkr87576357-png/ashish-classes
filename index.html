@@ -393,4 +393,16 @@ reg.style.display="block";box.style.display="none";window.scrollTo(0,0);return f
 fixRegister();setInterval(fixRegister,1000);
 window.register=function(){reg.style.display="block";box.style.display="none";window.scrollTo(0,0)};
   </script>
+  <script>
+if(localStorage.getItem("session")){
+setInterval(function(){
+document.querySelectorAll("div").forEach(function(d){
+if(/anim|splash|intro|home/i.test(d.id)&&d.id!="refreshAnim")
+d.style.display="none";
+});
+},50);
+refreshAnim.style.display="flex";
+setTimeout(()=>refreshAnim.style.display="none",3000);
+}
+  </script>
 </body></html>   
