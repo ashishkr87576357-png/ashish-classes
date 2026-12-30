@@ -435,4 +435,70 @@ refreshAnim.style.display="flex";
 setTimeout(()=>refreshAnim.style.display="none",3000);
 }
 </script>
+  <script>
+let linkP2=[...box.querySelectorAll("p")].find(p=>/register|forget/i.test(p.textContent));
+linkP2.style.cssText="text-align:center;margin:12px 0 4px;font-size:16px";
+linkP2.innerHTML=`
+<a href="#" onclick="register();return false" style="color:#16a34a;font-weight:bold;text-decoration:none">New Register</a>
+<br><br>
+<a href="#" onclick="forgot();return false" style="color:#dc2626;font-weight:bold;text-decoration:none">Forget Password?</a>`;
+reg.innerHTML=`
+<h2 style="background:linear-gradient(90deg,#0033cc,#00a2ff);color:#fff;padding:10px;border-radius:12px;text-align:center">🎓 Student Registration</h2>
+<input id="rName" placeholder="Full Name">
+<input id="rVillage" placeholder="Village">
+<input id="rPost" placeholder="Post">
+<input id="rThana" placeholder="Thana">
+<input id="rDistrict" placeholder="District">
+<input id="rState" placeholder="State">
+<input id="rPin" placeholder="Pin Code" inputmode="numeric">
+<input id="rMobile" placeholder="Mobile Number" inputmode="numeric">
+<input id="rEmail" placeholder="Email ID">
+<input id="rPass" type="password" placeholder="Create Password">
+<input id="rPass2" type="password" placeholder="Confirm Password">
+<input id="rAddr" type="hidden"><input id="rCity" type="hidden">
+<button style="background:#16a34a" onclick="rAddr.value=rVillage.value+', '+rPost.value+', '+rThana.value;rCity.value=rDistrict.value;doRegister()">Register</button>
+<p style="text-align:center">Already have an account?
+<a href="#" onclick="reg.style.display='none';return false" style="color:#16a34a;font-weight:bold">Login</a></p>`;
+document.querySelectorAll("#spanel div").forEach(function(d){
+if(d.textContent.includes("Class 1 to 12"))d.style.background="linear-gradient(90deg,#dc2626,#f87171)";
+if(d.textContent.includes("Job Preparation")){d.style.background="linear-gradient(90deg,#eab308,#fde047)";d.style.color="#333"}
+if(d.textContent.includes("Special Batch"))d.style.background="linear-gradient(90deg,#ea580c,#fb923c)";
+if(d.textContent.includes("All Courses"))d.style.background="linear-gradient(90deg,#db2777,#f9a8d4)";
+});
+  </script>
+  <script>
+reg.innerHTML=`
+<h2 style="background:linear-gradient(90deg,#0033cc,#00a2ff);color:#fff;padding:10px;border-radius:12px;text-align:center">🎓 Student Registration</h2>
+<div style="text-align:center">
+<img id="rPhoto" src="" style="width:100px;height:100px;border-radius:50%;object-fit:cover;background:#e0f2fe;border:3px solid #00a2ff">
+<br><label style="color:#0033cc;font-weight:bold;cursor:pointer">📷 Profile Picture Lagao
+<input type="file" accept="image/*" style="display:none" onchange="rPhoto.src=URL.createObjectURL(this.files[0])"></label>
+</div>
+<input id="rName" placeholder="Full Name">
+<input id="rCity" placeholder="City">
+<input id="rState" placeholder="State">
+<input id="rPin" placeholder="Pin Code" inputmode="numeric">
+<input id="rEmail" placeholder="Email ID">
+<input id="rMobile" placeholder="Mobile Number" inputmode="numeric">
+<input id="rPass" type="password" placeholder="Create Password">
+<input id="rPass2" type="password" placeholder="Confirm Password">
+<input id="rAddr" type="hidden">
+<button style="background:#16a34a" onclick="rAddr.value=rCity.value+', '+rState.value;doRegister()">Register Now</button>
+<p style="text-align:center">Already have an account?
+<a href="#" onclick="reg.style.display='none';return false" style="color:#16a34a;font-weight:bold">Login</a></p>`;
+let cardDivs=[...document.querySelectorAll("#spanel div")].filter(d=>d.onclick);
+let order=["All Courses","Job Preparation","Special Batch","Class 1 to 12"];
+let parent=cardDivs[0].parentElement;
+order.forEach(function(name){
+let d=cardDivs.find(x=>x.textContent.includes(name));
+if(d)parent.appendChild(d);
+});
+cardDivs.forEach(function(d){
+d.style.color="#fff";
+if(d.textContent.includes("All Courses"))d.style.background="linear-gradient(90deg,#db2777,#f9a8d4)";
+if(d.textContent.includes("Job Preparation")){d.style.background="linear-gradient(90deg,#eab308,#fde047)";d.style.color="#333"}
+if(d.textContent.includes("Special Batch")){d.style.background="linear-gradient(90deg,#f59e0b,#fde68a)";d.style.color="#333"}
+if(d.textContent.includes("Class 1 to 12"))d.style.background="linear-gradient(90deg,#ea580c,#fb923c)";
+});
+  </script>
 </body></html>   
