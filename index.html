@@ -213,4 +213,33 @@ modBox.innerHTML=`<h3>${m}</h3>
 <button style="width:auto;background:#f59e0b;padding:5px" onclick="DB['${key}'][${i}].on=!DB['${key}'][${i}].on;saveDB();openMod('${m}')">${x.on?"Deactivate":"Activate"}</button>
 <button style="width:auto;background:red;padding:5px" onclick="DB['${key}'].splice(${i},1);saveDB();openMod('${m}')">Delete</button></p>`).join("")||"<p>Abhi khali hai, upar se add karo</p>")};
 </script>
+  <div id="apanel" style="display:none;background:#fff;border-radius:16px;padding:16px;max-width:400px;margin:14px auto;text-align:left">
+<h2 style="background:linear-gradient(90deg,#7c3aed,#db2777);color:#fff;padding:10px;border-radius:12px;text-align:center">🛡️ LEARNERS Admin Panel</h2>
+<p>Students: <b id="aStu"></b> &nbsp; Faculty: <b id="aFac"></b></p>
+<button style="background:#123a8f" onclick="odash.style.display='block';openMod('Students');odash.scrollIntoView()">🎓 Students Dekho</button>
+<button style="background:#123a8f" onclick="odash.style.display='block';openMod('Courses');odash.scrollIntoView()">📚 Courses Dekho</button>
+<button style="background:#dc2626" onclick="apanel.style.display='none'">Logout</button>
+</div>
+<div id="fpanel" style="display:none;background:#fff;border-radius:16px;padding:16px;max-width:400px;margin:14px auto;text-align:left">
+<h2 style="background:linear-gradient(90deg,#006400,#22c55e);color:#fff;padding:10px;border-radius:12px;text-align:center">👨‍🏫 LEARNERS Faculty Panel</h2>
+<p id="fWelcome"></p>
+<button style="background:#123a8f" onclick="alert(localStorage.getItem('notice')||'Koi notice nahi')">📌 Notice Dekho</button>
+<button style="background:#dc2626" onclick="fpanel.style.display='none'">Logout</button>
+</div>
+<script>
+let tapCount=0,tapTimer;
+document.querySelector("body div img").onclick=function(){
+tapCount++;clearTimeout(tapTimer);
+tapTimer=setTimeout(function(){
+let n=tapCount;tapCount=0;
+if(n>=20){let p=prompt("Owner Password daalo");
+if(p=="owner123"){odash.style.display="block";odash.scrollIntoView();alert("Welcome Owner! 👑")}else alert("Galat password")}
+else if(n>=10){let p=prompt("Admin Password daalo");
+if(p=="admin123"){aStu.textContent=users().length;aFac.textContent=T.length;apanel.style.display="block";apanel.scrollIntoView();alert("Welcome Admin! 🛡️")}else alert("Galat password")}
+else if(n>=7){let m=prompt("Faculty Mobile/Email daalo");if(!m)return;
+let p=prompt("Faculty Password daalo");
+let t=T.find(x=>x.m==m&&x.p==p);
+if(t){fWelcome.textContent="Namaste, "+t.n+" Sir/Ma'am";fpanel.style.display="block";fpanel.scrollIntoView()}else alert("Faculty nahi mila, Owner se add karwao")}
+},2000)};
+</script>
 </body></html>   
