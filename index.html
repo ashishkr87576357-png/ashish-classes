@@ -111,4 +111,36 @@ r.style.webkitMask="radial-gradient(farthest-side,transparent calc(100% - 11px),
 r.style.mask="radial-gradient(farthest-side,transparent calc(100% - 11px),#000 calc(100% - 10px))";
 r.style.filter="drop-shadow(0 0 7px #ffffff)";
   </script>
+  <script>
+let box=document.querySelector(".box");
+box.innerHTML=`
+<h2>Login</h2>
+<select id="role2"><option>Student</option><option>Teacher</option><option>Owner</option></select>
+<div style="display:flex;gap:8px">
+<button id="tabM" onclick="tab(1)">📱 Mobile Login</button>
+<button id="tabG" onclick="tab(2)" style="background:#fff;color:#333;border:1px solid #ccc">G Google Login</button>
+</div>
+<input id="uid" placeholder="Mobile number">
+<input id="upass" type="password" placeholder="Password">
+<button onclick="doLogin()">Login Karo</button>
+<p><a href="#" onclick="register();return false">New Register</a> &nbsp;|&nbsp;
+<a href="#" onclick="forgot();return false">Forget Password?</a></p>
+<p id="lmsg" style="color:#123a8f"></p>`;
+let mode=1;
+function tab(n){mode=n;uid.placeholder=n==1?"Mobile number":"Email ID";
+tabM.style.background=n==1?"#f59e0b":"#fff";tabM.style.color=n==1?"#fff":"#333";
+tabG.style.background=n==2?"#f59e0b":"#fff";tabG.style.color=n==2?"#fff":"#333"}
+function users(){return JSON.parse(localStorage.getItem("users")||"[]")}
+function register(){if(!uid.value||!upass.value)return alert("Pehle "+(mode==1?"mobile":"email")+" aur password daalo, phir New Register dabao");
+let u=users();if(u.find(x=>x.id==uid.value))return alert("Ye pehle se register hai, Login karo");
+u.push({id:uid.value,pass:upass.value,role:role2.value});localStorage.setItem("users",JSON.stringify(u));
+alert("Register ho gaya! Ab Login Karo dabao")}
+function forgot(){let u=users().find(x=>x.id==uid.value);
+alert(u?"Tumhara password hai: "+u.pass:"Pehle upar apna mobile/email daalo, phir Forget Password dabao")}
+function doLogin(){
+if(role2.value=="Owner"){if(upass.value=="owner123"){panel.style.display="block";showT();panel.scrollIntoView()}else alert("Owner password galat hai");return}
+if(role2.value=="Teacher"){let t=T.find(x=>x.m==uid.value&&x.p==upass.value);alert(t?"Welcome "+t.n+" Sir/Ma'am":"Teacher nahi mila, Owner se add karwao");return}
+let u=users().find(x=>x.id==uid.value&&x.pass==upass.value);
+alert(u?"Welcome! Login ho gaya 🎉":"Login nahi hua. Pehle New Register karo")}
+   </script>
 </body></html>   
