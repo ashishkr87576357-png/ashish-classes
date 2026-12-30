@@ -423,4 +423,16 @@ refreshAnim.style.display="none";
 },3000);
 }
   </script>
+  <style>
+@keyframes ringSpin3{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+#refreshAnim svg{animation:ringSpin3 1s linear infinite;transform-origin:center}
+</style>
+<script>
+let rsvg=refreshAnim.querySelector("svg");
+if(rsvg){rsvg.style.animation="ringSpin3 1s linear infinite";rsvg.style.transformOrigin="center"}
+if(localStorage.getItem("session")){
+refreshAnim.style.display="flex";
+setTimeout(()=>refreshAnim.style.display="none",3000);
+}
+</script>
 </body></html>   
