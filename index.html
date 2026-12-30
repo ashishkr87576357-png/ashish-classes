@@ -1,1312 +1,189 @@
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <!DOCTYPE html>
+<html lang="hi"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LEARNER BABU</title>
 <style>
-*{box-sizing:border-box;font-family:Arial}
-body{margin:0;background:#f2f5ff;color:#172554;padding-bottom:78px}
-.screen{display:none;min-height:100vh}
-.screen.active{display:block}
-header{background:linear-gradient(135deg,#0039a6,#0066ff);color:#fff;padding:18px 16px 22px;border-radius:0 0 24px 24px}
-.logo{font-size:25px;font-weight:900}.logo span{color:#ffd60a}
+*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#f2f5ff;color:#172554;padding-bottom:80px}
+.screen{display:none;min-height:100vh}.screen.active{display:block}
+header{background:linear-gradient(135deg,#0039a6,#0066ff);color:#fff;padding:18px 16px 24px;border-radius:0 0 26px 26px}
+.logo{font-size:26px;font-weight:900}.logo span{color:#ffd60a}
 .search{background:#fff;border-radius:14px;padding:14px;color:#777;margin-top:14px}
 .banner{margin:16px;background:linear-gradient(135deg,#ff7a00,#ffb300);color:#fff;padding:22px;border-radius:20px}
 .banner button{background:#fff;color:#e65100;border:0;padding:10px 18px;border-radius:20px;font-weight:bold}
-.section{padding:4px 16px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.card{background:#fff;border:0;border-radius:18px;padding:18px 10px;box-shadow:0 4px 14px #0001}
+.section{padding:4px 16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.card{background:#fff;border:0;border-radius:18px;padding:18px 10px;box-shadow:0 4px 14px #0001;width:100%}
 .card b{display:block;font-size:19px;color:#0039a6;margin-top:6px}
-.pagehead{background:#0039a6;color:#fff;padding:18px;font-size:21px;font-weight:bold}
-.back{cursor:pointer;margin-right:12px}
-.form{padding:18px}
-input,textarea{width:100%;padding:15px;margin:7px 0;border:2px solid #dbeafe;border-radius:14px;font-size:16px;background:#fff}
+.pagehead{background:#0039a6;color:#fff;padding:18px;font-size:21px;font-weight:bold}.back{cursor:pointer;margin-right:12px}
+.form{padding:18px}input,textarea{width:100%;padding:15px;margin:7px 0;border:2px solid #dbeafe;border-radius:14px;font-size:16px;background:#fff}
 .bigbtn{width:100%;padding:15px;margin:8px 0;border:0;border-radius:14px;background:#0039a6;color:#fff;font-size:18px;font-weight:bold}
-.green{background:#00a651}.red{background:#e53935}.light{background:#e3edff;color:#0039a6}
-.msg{text-align:center;font-weight:bold}
+.green{background:#00a651}.red{background:#e53935}.light{background:#e3edff;color:#0039a6}.msg{text-align:center;font-weight:bold}
 .subject{width:100%;background:#fff;border:0;border-radius:16px;padding:18px;margin:8px 0;text-align:left;font-size:19px;font-weight:bold}
 .tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:16px}
 .tab{background:#0039a6;color:#fff;border:0;border-radius:15px;padding:18px 4px;font-weight:bold}
-.note{background:#fff;border-radius:16px;padding:18px;margin:0 16px;line-height:1.7}
+.note{background:#fff;border-radius:16px;padding:18px;margin:10px 16px;line-height:1.7;box-shadow:0 3px 10px #0001}
 nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:grid;grid-template-columns:repeat(4,1fr);padding:10px 0;box-shadow:0 -3px 15px #0002;text-align:center;font-size:13px;z-index:9}
 nav div{cursor:pointer}
-</style>
-</head>
-<body>
+#ownerBtn{display:none;position:fixed;top:14px;right:14px;z-index:98;background:#ffd60a;border:0;padding:11px 16px;border-radius:25px;font-weight:bold}
+#panel{display:none;position:fixed;inset:0;background:#f2f5ff;z-index:99;padding:16px;overflow:auto}
+.small{padding:8px 12px;border:0;border-radius:10px;color:#fff;font-weight:bold}
+</style></head><body>
 
-<!-- HOME -->
 <div class="screen active" id="home">
-<header><div class="logo">🎓 LEARNER <span>BABU</span></div>
-<p id="hello">Padho, Samjho, Aage Badho 🚀</p>
+<header><div class="logo">🎓 LEARNER <span>BABU</span></div><p id="hello">Padho, Samjho, Aage Badho 🚀</p>
 <div class="search">🔍 Class ya Subject khojo...</div></header>
-<div class="banner"><h2>Class 1 se 12 tak</h2><p>Video, Notes aur Test bilkul FREE!</p>
+<div class="banner"><h2>Class 1 se 12 tak</h2><p>🔴 Live Class, Video, Notes aur Test bilkul FREE!</p>
 <button onclick="show('classes')">Padhai Shuru Karo ▶</button></div>
-<div class="section"><h2>📚 Apni Class Chuno</h2><div class="grid" id="classGrid"></div></div>
-</div>
+<div class="section"><h2>📚 Apni Class Chuno</h2><div class="grid" id="classGrid"></div>
+<h2>🎓 Hamare Courses</h2><div id="courseList"><p>Course load ho raha hai...</p></div></div></div>
 
-<!-- CLASSES -->
-<div class="screen" id="classes">
-<div class="pagehead"><span class="back" onclick="show('home')">←</span>Apni Class Chuno</div>
-<div class="section"><br><div class="grid" id="classGrid2"></div></div>
-</div>
+<div class="screen" id="classes"><div class="pagehead"><span class="back" onclick="show('home')">←</span>Apni Class Chuno</div>
+<div class="section"><br><div class="grid" id="classGrid2"></div></div></div>
 
-<!-- SUBJECTS -->
-<div class="screen" id="subjects">
-<div class="pagehead"><span class="back" onclick="show('home')">←</span><span id="subjectTitle"></span></div>
-<div class="section" id="subjectList"></div>
-</div>
+<div class="screen" id="subjects"><div class="pagehead"><span class="back" onclick="show('classes')">←</span><span id="subjectTitle"></span></div>
+<div class="section" id="subjectList"></div></div>
 
-<!-- STUDY -->
-<div class="screen" id="study">
-<div class="pagehead"><span class="back" onclick="show('subjects')">←</span><span id="studyTitle"></span></div>
+<div class="screen" id="study"><div class="pagehead"><span class="back" onclick="show('subjects')">←</span><span id="studyTitle"></span></div>
 <div class="tabs">
+<button class="tab" onclick="note('🔴 Live Class jald shuru hogi!')">🔴<br>Live</button>
 <button class="tab" onclick="note('🎥 Video jald aa raha hai!')">🎥<br>Video</button>
-<button class="tab" onclick="note('📝 Notes jald aa rahe hain!')">📝<br>Notes</button>
+<button class="tab" onclick="note('📝 Notes jald aa rahe hain!')">📝<br>Notes</button></div>
+<div class="tabs" style="padding-top:0">
 <button class="tab" onclick="note('✅ Test jald aa raha hai!')">✅<br>Test</button>
-</div><div class="note" id="studyMsg">Video, Notes ya Test dabao 👆</div>
-</div>
+<button class="tab" onclick="note('📄 PDF jald aa raha hai!')">📄<br>PDF</button>
+<button class="tab" onclick="note('❓ Doubt yahan pooch sakoge!')">❓<br>Doubt</button></div>
+<div class="note" id="studyMsg">Upar se kuch dabao 👆</div></div>
 
-<!-- LOGIN -->
-<div class="screen" id="login">
-<div class="pagehead"><span class="back" onclick="show('home')">←</span>Login Karo</div>
-<div class="form">
-<h2>👋 Wapas Swagat Hai!</h2>
-<input id="loginEmail" type="email" placeholder="📧 Email Address">
+<div class="screen" id="login"><div class="pagehead"><span class="back" onclick="show('home')">←</span>Login Karo</div>
+<div class="form"><h2>👋 Wapas Swagat Hai!</h2>
+<input id="loginId" placeholder="📱 Mobile Number ya 📧 Email">
 <input id="loginPass" type="password" placeholder="🔐 Password">
-<button class="bigbtn" onclick="login()">Login Karo</button>
-<p class="msg" id="loginMsg"></p>
+<button class="bigbtn" onclick="login()">Login Karo</button><p class="msg" id="loginMsg"></p>
 <p style="text-align:center">Naye ho? Account nahi hai?</p>
-<button class="bigbtn light" onclick="show('signup')">Naya Account Banao</button>
-</div>
-</div>
+<button class="bigbtn light" onclick="show('signup')">Naya Account Banao</button></div></div>
 
-<!-- SIGNUP -->
-<div class="screen" id="signup">
-<div class="pagehead"><span class="back" onclick="show('login')">←</span>Naya Account Banao</div>
+<div class="screen" id="signup"><div class="pagehead"><span class="back" onclick="show('login')">←</span>Naya Account Banao</div>
 <div class="form">
 <input id="sName" placeholder="👦 Pura Naam *">
 <input id="sFather" placeholder="👨 Pita ka Naam *">
 <textarea id="sAddress" placeholder="🏠 Pura Pata: Gaon, Post, Jila, Rajya *"></textarea>
 <input id="sMobile" type="tel" maxlength="10" placeholder="📱 Mobile Number (10 ank) *">
-<input id="sEmail" type="email" placeholder="📧 Email Address *">
 <input id="sPass" type="password" placeholder="🔐 Password banao (6+ akshar) *">
 <input id="sPass2" type="password" placeholder="🔐 Password phir se likho *">
-<button class="bigbtn green" onclick="signup()">✅ Account Banao</button>
-<p class="msg" id="signupMsg"></p>
-</div>
-</div>
+<button class="bigbtn green" onclick="signup()">✅ Account Banao</button><p class="msg" id="signupMsg"></p></div></div>
 
-<!-- PROFILE -->
-<div class="screen" id="profile">
-<div class="pagehead"><span class="back" onclick="show('home')">←</span>Meri Profile</div>
+<div class="screen" id="profile"><div class="pagehead"><span class="back" onclick="show('home')">←</span>Meri Profile</div>
 <div class="form"><div class="note" id="profileBox" style="margin:0"></div>
-<button class="bigbtn red" onclick="logout()">Logout Karo</button></div>
-</div>
+<button class="bigbtn red" onclick="logout()">Logout Karo</button></div></div>
 
-<nav>
-<div onclick="show('home')">🏠<br>Home</div>
-<div onclick="show('classes')">📚<br>Courses</div>
-<div onclick="show('classes')">✅<br>Test</div>
-<div onclick="openProfile()">👤<br>Profile</div>
-</nav>
+<button id="ownerBtn" onclick="document.getElementById('panel').style.display='block'">👑 Owner</button>
+<div id="panel"><h2>👑 Owner Panel</h2>
+<h3>➕ Course Add Karo</h3>
+<input id="cName" placeholder="Course naam: Class 10 Maths">
+<input id="cPrice" type="number" placeholder="Price ₹ (FREE = 0)">
+<button class="bigbtn green" onclick="addCourse()">Course Add Karo</button><div id="ownerCourses"></div>
+<h3>👨‍🏫 Teacher Add Karo</h3>
+<input id="tName" placeholder="Teacher ka naam"><input id="tSub" placeholder="Subject: Maths">
+<button class="bigbtn" style="background:#7b2ff7" onclick="addTeacher()">Teacher Add Karo</button><div id="ownerTeachers"></div>
+<h3>🛠️ Handle System</h3><div class="note" id="stats" style="margin:0"></div>
+<input id="searchStu" placeholder="🔍 Student ka naam ya mobile khojo" oninput="renderStudents()">
+<div id="studentList"></div>
+<button class="bigbtn" onclick="document.getElementById('panel').style.display='none'">← Wapas Jao</button></div>
+
+<nav><div onclick="show('home')">🏠<br>Home</div><div onclick="show('classes')">📚<br>Courses</div>
+<div onclick="show('classes')">✅<br>Test</div><div onclick="openProfile()">👤<br>Profile</div></nav>
 
 <script>
-let selectedClass="",currentUser=null;
-function show(id){
-document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-window.scrollTo(0,0);
-}
+let currentUser=null,myProfile={};
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");window.scrollTo(0,0);}
 function note(t){document.getElementById("studyMsg").innerText=t;}
 const subjects=[["📐","Maths"],["🔬","Science"],["📖","English"],["📚","Hindi"],["🌍","Social Science"],["🕉️","Sanskrit"]];
-function makeClasses(boxId){
-let box=document.getElementById(boxId);
-for(let i=1;i<=12;i++){
-let b=document.createElement("button");b.className="card";
-b.innerHTML=`<div style="font-size:36px">${i<=5?"🎒":i<=10?"📘":"🎯"}</div><b>Class ${i}</b><small>Video • Notes • Test</small>`;
-b.onclick=()=>{
-selectedClass=i;
-document.getElementById("subjectTitle").innerText="Class "+i+" ke Subject";
+function makeClasses(boxId){let box=document.getElementById(boxId);
+for(let i=1;i<=12;i++){let b=document.createElement("button");b.className="card";
+b.innerHTML=`<div style="font-size:36px">${i<=5?"🎒":i<=10?"📘":"🎯"}</div><b>Class ${i}</b><small>Live • Video • Notes • Test</small>`;
+b.onclick=()=>{document.getElementById("subjectTitle").innerText="Class "+i+" ke Subject";
 let list=document.getElementById("subjectList");list.innerHTML="<br>";
-subjects.forEach(s=>{
-let sb=document.createElement("button");sb.className="subject";
+subjects.forEach(s=>{let sb=document.createElement("button");sb.className="subject";
 sb.innerText=s[0]+"  "+s[1]+"   ›";
-sb.onclick=()=>{
-document.getElementById("studyTitle").innerText="Class "+i+" • "+s[1];
-show("study");
-};
-list.appendChild(sb);
-});
-show("subjects");
-};
-box.appendChild(b);
-}
-}
+sb.onclick=()=>{document.getElementById("studyTitle").innerText="Class "+i+" • "+s[1];show("study");};
+list.appendChild(sb);});show("subjects");};box.appendChild(b);}}
 makeClasses("classGrid");makeClasses("classGrid2");
-function openProfile(){
-if(!currentUser){show("login");return;}
-let p=JSON.parse(localStorage.getItem("profile_"+currentUser.email)||"{}");
+function openProfile(){if(!currentUser){show("login");return;}
 document.getElementById("profileBox").innerHTML=
-"👦 <b>Naam:</b> "+(p.name||"-")+"<br>👨 <b>Pita:</b> "+(p.father||"-")+
-"<br>📱 <b>Mobile:</b> "+(p.mobile||"-")+"<br>📧 <b>Email:</b> "+currentUser.email+
-"<br>🏠 <b>Pata:</b> "+(p.address||"-");
-show("profile");
-}
+"👦 <b>Naam:</b> "+(myProfile.name||"-")+"<br>👨 <b>Pita:</b> "+(myProfile.father||"-")+
+"<br>📱 <b>Mobile:</b> "+(myProfile.mobile||"-")+"<br>🏠 <b>Pata:</b> "+(myProfile.address||"-");
+show("profile");}
 </script>
 
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import{getFirestore,collection,addDoc,deleteDoc,doc,setDoc,updateDoc,onSnapshot,getDoc,serverTimestamp}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+const OWNER="ashishkr87576357@gmail.com";
 const app=initializeApp({apiKey:"AIzaSyDNnm7Y2WlNWkbIH8pA242n3yNEUkIs23I",authDomain:"learner-babu.firebaseapp.com",projectId:"learner-babu",storageBucket:"learner-babu.firebasestorage.app",messagingSenderId:"177811487216",appId:"1:177811487216:web:9b2e9ea03dbeda7d7a4535"});
-const auth=getAuth(app);
+const auth=getAuth(app),db=getFirestore(app);
 const val=id=>document.getElementById(id).value.trim();
-window.signup=async()=>{
-let m=document.getElementById("signupMsg");
-if(!val("sName")||!val("sFather")||!val("sAddress")||val("sMobile").length!=10||!val("sEmail")){
-m.innerText="❌ Saari jaankari sahi se bharo";return;}
+let courses=[],teachers=[],students=[];
+
+window.signup=async()=>{let m=document.getElementById("signupMsg");
+if(!val("sName")||!val("sFather")||!val("sAddress")||val("sMobile").length!=10){m.innerText="❌ Saari jaankari sahi se bharo";return;}
 if(val("sPass").length<6){m.innerText="❌ Password 6 akshar se bada rakho";return;}
 if(val("sPass")!=val("sPass2")){m.innerText="❌ Dono Password ek jaise nahi hain";return;}
-try{
-await createUserWithEmailAndPassword(auth,val("sEmail"),val("sPass"));
-localStorage.setItem("profile_"+val("sEmail"),JSON.stringify({
-name:val("sName"),father:val("sFather"),address:val("sAddress"),mobile:val("sMobile")}));
-m.innerText="🎉 Account ban gaya!";
-setTimeout(()=>openProfile(),800);
-}catch(e){m.innerText="❌ "+e.message;}
-};
-window.login=async()=>{
-try{
-await signInWithEmailAndPassword(auth,val("loginEmail"),val("loginPass"));
-document.getElementById("loginMsg").innerText="🎉 Login ho gaya!";
-setTimeout(()=>show("home"),700);
-}catch(e){document.getElementById("loginMsg").innerText="❌ Email ya Password galat hai";}
-};
+try{let r=await createUserWithEmailAndPassword(auth,val("sMobile")+"@learnerbabu.app",val("sPass"));
+await setDoc(doc(db,"users",r.user.uid),{name:val("sName"),father:val("sFather"),address:val("sAddress"),mobile:val("sMobile"),email:val("sMobile")+"@learnerbabu.app",time:serverTimestamp()});
+m.innerText="🎉 Account ban gaya!";setTimeout(openProfile,800);}
+catch(e){m.innerText=e.code=="auth/email-already-in-use"?"❌ Is mobile se account pehle se hai, Login karo":"❌ "+e.message;}};
+
+window.login=async()=>{let id=val("loginId");
+let email=id.includes("@")?id:id+"@learnerbabu.app";
+try{await signInWithEmailAndPassword(auth,email,val("loginPass"));
+document.getElementById("loginMsg").innerText="🎉 Login ho gaya!";setTimeout(()=>show("home"),700);}
+catch(e){document.getElementById("loginMsg").innerText="❌ Mobile/Email ya Password galat hai";}};
+
 window.logout=async()=>{await signOut(auth);show("home");};
-onAuthStateChanged(auth,user=>{
-currentUser=user;
-document.getElementById("hello").innerText=user?
-"Namaste 🙏 "+user.email:"Padho, Samjho, Aage Badho 🚀";
-});
-</script>
-  <script type="module">
-import{getApp}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import{getAuth,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import{getFirestore,collection,addDoc,deleteDoc,doc,setDoc,updateDoc,onSnapshot,serverTimestamp}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+window.addCourse=async()=>{if(!val("cName"))return alert("Course ka naam likho");
+await addDoc(collection(db,"courses"),{name:val("cName"),price:Number(val("cPrice")||0),time:serverTimestamp()});
+document.getElementById("cName").value="";document.getElementById("cPrice").value="";alert("🎉 Course add ho gaya!");};
+window.addTeacher=async()=>{if(!val("tName"))return alert("Teacher ka naam likho");
+await addDoc(collection(db,"teachers"),{name:val("tName"),subject:val("tSub"),time:serverTimestamp()});
+document.getElementById("tName").value="";document.getElementById("tSub").value="";alert("🎉 Teacher add ho gaya!");};
 
-const OWNER="ashishkr87576357@gmail.com";
-const app=getApp(),auth=getAuth(app),db=getFirestore(app);
-let courses=[],teachers=[],students=[],me=null;
-
-let box=document.createElement("div");
-box.style.cssText="padding:16px;padding-bottom:100px;text-align:left";
-box.innerHTML="<h2>🎓 Hamare Courses</h2><div id='courseList'></div><h2>👨‍🏫 Hamare Teachers</h2><div id='teacherList'></div>";
-document.body.appendChild(box);
-
-let panel=document.createElement("div");
-panel.style.cssText="display:none;position:fixed;inset:0;background:#f2f5ff;z-index:99;padding:16px;overflow:auto;text-align:left";
-panel.innerHTML=`
-<h2>👑 Owner Panel</h2>
-<div style="display:flex;gap:10px">
-<button id="tabStudy" style="flex:1;padding:15px;background:#0039a6;color:white;border:0;border-radius:12px;font-weight:bold">📚 Study Section</button>
-<button id="tabHandle" style="flex:1;padding:15px;background:white;color:#0039a6;border:2px solid #0039a6;border-radius:12px;font-weight:bold">🛠️ Handle System</button>
-</div>
-
-<div id="studySec">
-<h3>➕ Course Add Karo</h3>
-<input id="cName" placeholder="Course naam: Class 10 Maths" style="width:100%;padding:13px;margin:5px 0;border-radius:11px;border:2px solid #ccc;box-sizing:border-box">
-<input id="cPrice" type="number" placeholder="Price ₹ (FREE = 0)" style="width:100%;padding:13px;margin:5px 0;border-radius:11px;border:2px solid #ccc;box-sizing:border-box">
-<button id="addCourse" style="width:100%;padding:14px;background:#00a651;color:white;border:0;border-radius:11px;font-weight:bold">Course Add Karo</button>
-<div id="ownerCourses"></div>
-<h3>👨‍🏫 Teacher Add Karo</h3>
-<input id="tName" placeholder="Teacher ka naam" style="width:100%;padding:13px;margin:5px 0;border-radius:11px;border:2px solid #ccc;box-sizing:border-box">
-<input id="tSub" placeholder="Subject: Maths" style="width:100%;padding:13px;margin:5px 0;border-radius:11px;border:2px solid #ccc;box-sizing:border-box">
-<button id="addTeacher" style="width:100%;padding:14px;background:#7b2ff7;color:white;border:0;border-radius:11px;font-weight:bold">Teacher Add Karo</button>
-<div id="ownerTeachers"></div>
-</div>
-
-<div id="handleSec" style="display:none">
-<h3>🛠️ Handle System</h3>
-<div id="stats" style="background:white;padding:15px;border-radius:14px"></div>
-<input id="searchStu" placeholder="🔍 Student ka naam ya email khojo" style="width:100%;padding:13px;margin:12px 0;border-radius:11px;border:2px solid #ccc;box-sizing:border-box">
-<div id="studentList"></div>
-</div>
-
-<button id="closePanel" style="width:100%;padding:15px;margin:18px 0;background:#0039a6;color:white;border:0;border-radius:12px;font-weight:bold">← Wapas Jao</button>`;
-document.body.appendChild(panel);
-
-let btn=document.createElement("button");
-btn.innerText="👑 Owner";
-btn.style.cssText="display:none;position:fixed;top:14px;right:14px;z-index:98;background:#ffd60a;border:0;padding:11px 16px;border-radius:25px;font-weight:bold";
-document.body.appendChild(btn);
-btn.onclick=()=>panel.style.display="block";
-panel.querySelector("#closePanel").onclick=()=>panel.style.display="none";
-
-let ts=panel.querySelector("#tabStudy"),th=panel.querySelector("#tabHandle");
-ts.onclick=()=>{panel.querySelector("#studySec").style.display="block";panel.querySelector("#handleSec").style.display="none";ts.style.background="#0039a6";ts.style.color="white";th.style.background="white";th.style.color="#0039a6";};
-th.onclick=()=>{panel.querySelector("#studySec").style.display="none";panel.querySelector("#handleSec").style.display="block";th.style.background="#0039a6";th.style.color="white";ts.style.background="white";ts.style.color="#0039a6";};
-
-function card(html){let d=document.createElement("div");d.style.cssText="background:white;padding:15px;border-radius:15px;margin:10px 0;box-shadow:0 3px 10px #0001";d.innerHTML=html;return d;}
-function delBtn(fn){let b=document.createElement("button");b.innerText="🗑️ Delete";b.style.cssText="background:#e53935;color:white;border:0;padding:8px 12px;border-radius:10px;float:right";b.onclick=fn;return b;}
-
+function card(html){let d=document.createElement("div");d.className="note";d.style.margin="10px 0";d.innerHTML=html;return d;}
+function del(fn){let b=document.createElement("button");b.innerText="🗑️ Delete";b.className="small";b.style.cssText="background:#e53935;float:right";b.onclick=fn;return b;}
 function render(){
 let cl=document.getElementById("courseList");cl.innerHTML=courses.length?"":"<p>Abhi koi course nahi hai.</p>";
 let oc=document.getElementById("ownerCourses");oc.innerHTML="<h4>Tumhare Courses</h4>";
-courses.forEach(c=>{
-cl.appendChild(card(`<b style="font-size:18px">📚 ${c.name}</b><br><span style="color:#00a651;font-weight:bold">${c.price>0?"₹"+c.price:"FREE"}</span>`));
+courses.forEach(c=>{cl.appendChild(card(`<b style="font-size:18px">📚 ${c.name}</b><br><span style="color:#00a651;font-weight:bold">${c.price>0?"₹"+c.price:"FREE"}</span>`));
 let d=card(`<b>${c.name}</b><br>${c.price>0?"₹"+c.price:"FREE"}`);
-d.appendChild(delBtn(async()=>{if(confirm("Course delete kar dein?"))await deleteDoc(doc(db,"courses",c.id));}));
-oc.appendChild(d);
-});
-let tl=document.getElementById("teacherList");tl.innerHTML=teachers.length?"":"<p>Abhi koi teacher nahi hai.</p>";
+d.appendChild(del(async()=>{if(confirm("Course delete kar dein?"))await deleteDoc(doc(db,"courses",c.id));}));oc.appendChild(d);});
 let ot=document.getElementById("ownerTeachers");ot.innerHTML="<h4>Tumhare Teachers</h4>";
-teachers.forEach(t=>{
-tl.appendChild(card(`<b style="font-size:18px">👨‍🏫 ${t.name}</b><br>${t.subject||""}`));
-let d=card(`<b>${t.name}</b><br>${t.subject||""}`);
-d.appendChild(delBtn(async()=>{if(confirm("Teacher delete kar dein?"))await deleteDoc(doc(db,"teachers",t.id));}));
-ot.appendChild(d);
-});
-renderStudents();
-}
-function renderStudents(){
-let q=(document.getElementById("searchStu")?.value||"").toLowerCase();
-document.getElementById("stats").innerHTML=`<b style="font-size:20px">👥 Kul Students: ${students.length}</b><br>📚 Kul Courses: ${courses.length} &nbsp; 👨‍🏫 Teachers: ${teachers.length}`;
+teachers.forEach(t=>{let d=card(`<b>👨‍🏫 ${t.name}</b><br>${t.subject||""}`);
+d.appendChild(del(async()=>{if(confirm("Teacher delete kar dein?"))await deleteDoc(doc(db,"teachers",t.id));}));ot.appendChild(d);});
+renderStudents();}
+window.renderStudents=function(){
+let q=(document.getElementById("searchStu").value||"").toLowerCase();
+let list=students.filter(s=>s.email!=OWNER);
+document.getElementById("stats").innerHTML=`<b style="font-size:20px">👥 Kul Students: ${list.length}</b><br>📚 Courses: ${courses.length} &nbsp; 👨‍🏫 Teachers: ${teachers.length}`;
 let sl=document.getElementById("studentList");sl.innerHTML="";
-students.filter(s=>((s.name||"")+(s.email||"")).toLowerCase().includes(q)).forEach(s=>{
-let d=card(`<b style="font-size:17px">🎓 ${s.name||"Student"}</b> ${s.blocked?"<span style='color:red;font-weight:bold'>🚫 BLOCKED</span>":""}<br>📧 ${s.email||""}<br>🏫 Class: ${s.class||"-"} &nbsp; 📱 ${s.mobile||"-"}`);
-let b=document.createElement("button");
-b.innerText=s.blocked?"✅ Unblock":"🚫 Block";
-b.style.cssText="background:#ff9800;color:white;border:0;padding:8px 12px;border-radius:10px;margin-top:8px";
-b.onclick=async()=>await updateDoc(doc(db,"users",s.id),{blocked:!s.blocked});
-d.appendChild(b);
-d.appendChild(delBtn(async()=>{if(confirm("Student ki jaankari hata dein?"))await deleteDoc(doc(db,"users",s.id));}));
-sl.appendChild(d);
-});
-if(!sl.innerHTML)sl.innerHTML="<p>Koi student nahi mila.</p>";
-}
-panel.querySelector("#searchStu").oninput=renderStudents;
-
-panel.querySelector("#addCourse").onclick=async()=>{
-let name=document.getElementById("cName").value.trim();
-if(!name)return alert("Course ka naam likho");
-await addDoc(collection(db,"courses"),{name,price:Number(document.getElementById("cPrice").value||0),time:serverTimestamp()});
-document.getElementById("cName").value="";document.getElementById("cPrice").value="";
-alert("🎉 Course add ho gaya, ab sab students ko dikhega!");
-};
-panel.querySelector("#addTeacher").onclick=async()=>{
-let name=document.getElementById("tName").value.trim();
-if(!name)return alert("Teacher ka naam likho");
-await addDoc(collection(db,"teachers"),{name,subject:document.getElementById("tSub").value.trim(),time:serverTimestamp()});
-document.getElementById("tName").value="";document.getElementById("tSub").value="";
-alert("🎉 Teacher add ho gaya!");
-};
+list.filter(s=>((s.name||"")+(s.mobile||"")).toLowerCase().includes(q)).forEach(s=>{
+let d=card(`<b>🎓 ${s.name||"Student"}</b> ${s.blocked?"<span style='color:red;font-weight:bold'>🚫 BLOCKED</span>":""}<br>👨 ${s.father||"-"}<br>📱 ${s.mobile||"-"}<br>🏠 ${s.address||"-"}`);
+let b=document.createElement("button");b.innerText=s.blocked?"✅ Unblock":"🚫 Block";b.className="small";b.style.background="#ff9800";
+b.onclick=async()=>await updateDoc(doc(db,"users",s.id),{blocked:!s.blocked});d.appendChild(b);
+d.appendChild(del(async()=>{if(confirm("Student hata dein?"))await deleteDoc(doc(db,"users",s.id));}));sl.appendChild(d);});
+if(!sl.innerHTML)sl.innerHTML="<p>Koi student nahi mila.</p>";};
 
 onSnapshot(collection(db,"courses"),s=>{courses=s.docs.map(d=>({id:d.id,...d.data()}));render();});
 onSnapshot(collection(db,"teachers"),s=>{teachers=s.docs.map(d=>({id:d.id,...d.data()}));render();});
-
-onAuthStateChanged(auth,async user=>{
-me=user;
-let isOwner=user&&user.email===OWNER;
-btn.style.display=isOwner?"block":"none";
-if(!isOwner)panel.style.display="none";
-if(user){
-await setDoc(doc(db,"users",user.uid),{name:user.displayName||"Student",email:user.email,lastLogin:serverTimestamp()},{merge:true});
-onSnapshot(doc(db,"users",user.uid),async s=>{
-if(s.exists()&&s.data().blocked&&!isOwner){alert("🚫 Tumhara account Owner ne block kar diya hai.");await signOut(auth);}
-});
-}
-if(isOwner)onSnapshot(collection(db,"users"),s=>{students=s.docs.map(d=>({id:d.id,...d.data()}));renderStudents();});
-});
-  </script>
-  <script>
-setTimeout(function(){
-  var tl=document.getElementById('teacherList');
-  if(tl){tl.previousElementSibling.style.display='none';tl.style.display='none';}
-  var handle=document.getElementById('handleSec');
-  var tName=document.getElementById('tName');
-  var head=tName.previousElementSibling;
-  head.innerText='👨‍🏫 Teacher Accept / Add Karo';
-  [head,tName,document.getElementById('tSub'),
-   document.getElementById('addTeacher'),
-   document.getElementById('ownerTeachers')]
-  .forEach(function(e){handle.appendChild(e);});
-},600);
-    </script>
-  <script>
-setInterval(function(){
-  document.querySelectorAll('#studentList > div').forEach(function(d){
-    if(d.innerText.includes('ashishkr87576357@gmail.com')){
-      d.style.display='none';
-    }
-  });
-},800);
-  </script>
-  <script type="module">
-import{getApp}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import{getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import{getFirestore,doc,setDoc}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-const app=getApp(),auth=getAuth(app),db=getFirestore(app);
-
-let box=document.createElement("div");
-box.style.cssText="background:white;padding:18px;border-radius:18px;margin:16px auto;max-width:420px;box-shadow:0 3px 12px #0002;text-align:center";
-box.innerHTML=`
-<h3 style="margin:4px 0 12px">📱 Mobile Number se Login</h3>
-<input id="mNum" type="tel" maxlength="10" placeholder="10 ank ka mobile number" style="width:100%;padding:14px;margin:6px 0;border-radius:12px;border:2px solid #ccc;box-sizing:border-box">
-<input id="mPass" type="password" placeholder="Password (kam se kam 6 akshar)" style="width:100%;padding:14px;margin:6px 0;border-radius:12px;border:2px solid #ccc;box-sizing:border-box">
-<button id="mLogin" style="width:100%;padding:15px;background:#0039a6;color:white;border:0;border-radius:12px;font-weight:bold;font-size:16px;margin-top:8px">🔐 Login Karo</button>
-<button id="mSignup" style="width:100%;padding:15px;background:white;color:#00a651;border:2px solid #00a651;border-radius:12px;font-weight:bold;margin-top:10px">🆕 Naya Account Banao</button>
-<p style="color:#666;font-size:13px">Pehli baar aaye ho to pehle Naya Account banao</p>`;
-
-setInterval(()=>{
-  if(box.parentElement)return;
-  document.querySelectorAll("button").forEach(b=>{
-    if(b.innerText.toLowerCase().includes("google") && b.offsetParent!==null){
-      b.parentElement.insertBefore(box,b.nextSibling);
-    }
-  });
-},800);
-
-function getData(){
-  let mobile=document.getElementById("mNum").value.trim();
-  let pass=document.getElementById("mPass").value;
-  if(!/^[6-9]\d{9}$/.test(mobile)){alert("Sahi 10 ank ka mobile number likho");return null;}
-  if(pass.length<6){alert("Password kam se kam 6 akshar ka rakho");return null;}
-  return{mobile,pass,email:mobile+"@learnerbabu.in"};
-}
-box.querySelector("#mSignup").onclick=async()=>{
-  let d=getData();if(!d)return;
-  try{
-    let r=await createUserWithEmailAndPassword(auth,d.email,d.pass);
-    await setDoc(doc(db,"users",r.user.uid),
-      {name:"Student",email:d.email,mobile:d.mobile,loginType:"mobile"},{merge:true});
-    alert("🎉 Account ban gaya! Ab tum login ho.");
-  }catch(e){
-    alert(e.code==="auth/email-already-in-use"
-      ?"Is number ka account pehle se hai, Login Karo dabao"
-      :"Galti ho gayi: "+e.code);
-  }
-};
-box.querySelector("#mLogin").onclick=async()=>{
-  let d=getData();if(!d)return;
-  try{
-    await signInWithEmailAndPassword(auth,d.email,d.pass);
-    alert("🎉 Login ho gaya!");
-  }catch(e){
-    alert("Mobile number ya password galat hai. Account nahi hai to pehle Naya Account banao.");
-  }
-};
-        </script>
-  <script type="module">
-import{getApp}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import{getAuth,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import{getFirestore,doc,getDoc}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-const app=getApp(),auth=getAuth(app),db=getFirestore(app);
-let me=null;
-onAuthStateChanged(auth,u=>me=u);
-
-let wrap=document.createElement("div");
-wrap.style.cssText="text-align:center;margin:14px";
-wrap.innerHTML=`
-<img id="myPhoto" src="https://cdn-icons-png.flaticon.com/512/149/149071.png"
-style="width:110px;height:110px;border-radius:50%;object-fit:cover;border:4px solid #0039a6;background:#ddd">
-<br>
-<button id="openEdit" style="background:#0039a6;color:white;border:0;padding:14px 26px;border-radius:25px;font-weight:bold;font-size:16px;margin-top:10px">✏️ Profile Edit Karo</button>`;
-
-wrap.querySelector("#openEdit").onclick=()=>{
-  let found=false;
-  document.querySelectorAll("button").forEach(b=>{
-    if(b.innerText.includes("Profile Edit") && b.id!=="openEdit"){b.click();found=true;}
-  });
-  if(!found)alert("Edit wala code nahi mila, mujhe batao");
-};
-
-setInterval(async()=>{
-  document.querySelectorAll("button").forEach(b=>{
-    if(b.innerText.trim()==="Logout Karo" && b.offsetParent!==null && !wrap.parentElement){
-      b.parentElement.insertBefore(wrap,b);
-    }
-  });
-  if(me && wrap.parentElement){
-    let s=await getDoc(doc(db,"users",me.uid));
-    if(s.exists() && s.data().photo)
-      document.getElementById("myPhoto").src=s.data().photo;
-  }
-},1500);
-  </script>
-  <script type="module">
-import{getApp}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import{getAuth,onAuthStateChanged,updateProfile}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import{getFirestore,doc,getDoc,setDoc}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-const app=getApp(),auth=getAuth(app),db=getFirestore(app);
-let me=null,photoData="";
-onAuthStateChanged(auth,u=>me=u);
-
-let modal=document.createElement("div");
-modal.style.cssText="display:none;position:fixed;inset:0;background:#f2f5ff;z-index:200;padding:18px;overflow:auto;text-align:center";
-modal.innerHTML=`
-<h2>✏️ Profile Edit Karo</h2>
-<img id="ePhoto" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" style="width:130px;height:130px;border-radius:50%;object-fit:cover;background:#ddd;border:4px solid #0039a6">
-<br><br>
-<label style="background:#ffd60a;padding:13px 20px;border-radius:25px;font-weight:bold;display:inline-block">📸 Photo Lagao / Badlo
-<input id="eFile" type="file" accept="image/*" style="display:none"></label>
-<input id="eName" placeholder="Tumhara naam" style="width:100%;padding:15px;margin:16px 0 6px;border-radius:12px;border:2px solid #ccc;box-sizing:border-box">
-<input id="eFather" placeholder="Pita ji ka naam" style="width:100%;padding:15px;margin:6px 0;border-radius:12px;border:2px solid #ccc;box-sizing:border-box">
-<input id="eClass" placeholder="Class, jaise 10" style="width:100%;padding:15px;margin:6px 0;border-radius:12px;border:2px solid #ccc;box-sizing:border-box">
-<input id="eAddress" placeholder="Pata (gaon / shahar)" style="width:100%;padding:15px;margin:6px 0;border-radius:12px;border:2px solid #ccc;box-sizing:border-box">
-<input id="eEmail" disabled style="width:100%;padding:15px;margin:6px 0;border-radius:12px;border:2px solid #ccc;box-sizing:border-box;background:#eee;color:#666">
-<input id="eMobile" type="tel" placeholder="Mobile number (ek baar hi bhar sakte ho)" style="width:100%;padding:15px;margin:6px 0;border-radius:12px;border:2px solid #ccc;box-sizing:border-box">
-<button id="eSave" style="width:100%;padding:16px;background:#00a651;color:white;border:0;border-radius:12px;font-weight:bold;font-size:17px;margin-top:12px">💾 Save Karo</button>
-<button id="eClose" style="width:100%;padding:16px;background:white;color:#0039a6;border:2px solid #0039a6;border-radius:12px;font-weight:bold;margin-top:10px">← Wapas Jao</button>`;
-document.body.appendChild(modal);
-const $=id=>modal.querySelector("#"+id);
-
-async function openModal(){
-  if(!me)return alert("Pehle login karo");
-  modal.style.display="block";
-  let s=await getDoc(doc(db,"users",me.uid));
-  let d=s.exists()?s.data():{};
-  $("eName").value=(d.name&&d.name!=="Student")?d.name:(me.displayName||"");
-  $("eFather").value=d.father||"";
-  $("eClass").value=d.class||"";
-  $("eAddress").value=d.address||"";
-  $("eEmail").value="🔒 "+me.email;
-  photoData=d.photo||"";
-  $("ePhoto").src=photoData||"https://cdn-icons-png.flaticon.com/512/149/149071.png";
-  if(d.mobile){
-    $("eMobile").value=d.mobile;$("eMobile").disabled=true;
-    $("eMobile").style.background="#eee";$("eMobile").style.color="#666";
-  }else{
-    $("eMobile").value="";$("eMobile").disabled=false;
-    $("eMobile").style.background="white";$("eMobile").style.color="black";
-  }
-}
-$("eClose").onclick=()=>modal.style.display="none";
-
-$("eFile").onchange=e=>{
-  let f=e.target.files[0];if(!f)return;
-  let img=new Image();
-  img.onload=()=>{
-    let c=document.createElement("canvas");c.width=c.height=300;
-    let x=c.getContext("2d"),m=Math.min(img.width,img.height);
-    x.drawImage(img,(img.width-m)/2,(img.height-m)/2,m,m,0,0,300,300);
-    photoData=c.toDataURL("image/jpeg",0.8);
-    $("ePhoto").src=photoData;
-  };
-  img.src=URL.createObjectURL(f);
-};
-
-$("eSave").onclick=async()=>{
-  if(!me)return alert("Pehle login karo");
-  $("eSave").innerText="⏳ Save ho raha hai...";
-  try{
-    let name=$("eName").value.trim();
-    await setDoc(doc(db,"users",me.uid),{
-      name:name||"Student",
-      father:$("eFather").value.trim(),
-      class:$("eClass").value.trim(),
-      address:$("eAddress").value.trim(),
-      mobile:$("eMobile").value.trim(),
-      photo:photoData,email:me.email
-    },{merge:true});
-    if(name)await updateProfile(me,{displayName:name});
-    let mp=document.getElementById("myPhoto");
-    if(mp&&photoData)mp.src=photoData;
-    alert("🎉 Profile save ho gaya!");
-    modal.style.display="none";
-  }catch(e){alert("Galti ho gayi: "+e.code);}
-  $("eSave").innerText="💾 Save Karo";
-};
-
-// Purane button ko is naye modal se jod do
-setInterval(()=>{
-  let b=document.getElementById("openEdit");
-  if(b&&!b.dataset.fixed){
-    b.dataset.fixed=1;
-    b.onclick=openModal;
-  }
-},700);
-  </script>
-  <style>
-#splash{position:fixed;inset:0;background:white;z-index:500;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s}
-#splashLogo{width:260px;height:175px;overflow:hidden;animation:grow 1.4s ease-out forwards,corner .9s ease-in-out 1.7s forwards}
-#splashLogo img{width:260px;display:block}
-@keyframes grow{0%{transform:scale(.01);border-radius:50%;opacity:0}60%{opacity:1}100%{transform:scale(1);border-radius:0;opacity:1}}
-@keyframes corner{to{transform:translate(calc(-50vw + 75px),calc(-50vh + 80px)) scale(.32)}}
-#splashName{font-size:42px;font-weight:900;margin-top:18px;min-height:52px}
-#splashName .l{color:#0039a6}#splashName .b{color:#00a651}
-#splashTag{color:#555;letter-spacing:3px;font-size:13px;opacity:0;transition:opacity .8s}
-</style>
-<div id="splash">
-  <div id="splashLogo"><img src="IMG-20261227-WA4171.jpg" alt="Learner Babu"></div>
-  <div id="splashName"></div>
-  <div id="splashTag">SEEKHO • SAMJHO • BADHO</div>
-</div>
-<script>
-(function(){
-  let fav=document.createElement("link");
-  fav.rel="icon";fav.href="IMG-20261227-WA4171.jpg";
-  document.head.appendChild(fav);
-  let name=document.getElementById("splashName");
-  let text="Learner Babu",i=0;
-  setTimeout(function type(){
-    if(i<text.length){
-      let s=document.createElement("span");
-      s.className=i<7?"l":"b";
-      s.innerText=text[i++];
-      name.appendChild(s);
-      setTimeout(type,110);
-    }else{
-      document.getElementById("splashTag").style.opacity=1;
-      setTimeout(()=>{
-        let sp=document.getElementById("splash");
-        sp.style.opacity=0;
-        setTimeout(()=>sp.remove(),650);
-      },900);
-    }
-  },2700);
-})();
+onAuthStateChanged(auth,async user=>{currentUser=user;
+let isOwner=user&&user.email==OWNER;
+document.getElementById("ownerBtn").style.display=isOwner?"block":"none";
+if(!isOwner)document.getElementById("panel").style.display="none";
+if(user){let snap=await getDoc(doc(db,"users",user.uid));
+myProfile=snap.exists()?snap.data():{};
+if(myProfile.blocked&&!isOwner){alert("🚫 Tumhara account Owner ne block kar diya hai.");await signOut(auth);return;}
+document.getElementById("hello").innerText="Namaste 🙏 "+(myProfile.name||user.email);}
+else document.getElementById("hello").innerText="Padho, Samjho, Aage Badho 🚀";
+if(isOwner)onSnapshot(collection(db,"users"),s=>{students=s.docs.map(d=>({id:d.id,...d.data()}));renderStudents();});});
 </script>
-  <style>
-#splash,#splash2{display:none!important}
-#splash3{position:fixed;inset:0;background:white;z-index:700;transition:opacity .6s}
-#s3wrap{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:16px;transition:all 1.3s ease-in-out;transform-origin:top left}
-#s3logo{width:230px;transform:scale(.01);border-radius:50%;opacity:0;transition:all 1.2s ease-out}
-#s3name{font-size:44px;font-weight:900;white-space:nowrap;min-height:54px}
-#s3name .l{color:#0039a6}#s3name .b{color:#00a651}
-#s3tag{color:#555;letter-spacing:3px;font-size:13px;opacity:0;transition:opacity .8s;white-space:nowrap}
-</style>
-<div id="splash3">
-  <div id="s3wrap">
-    <img id="s3logo" src="IMG-20261227-WA4171.jpg" alt="Learner Babu">
-    <div>
-      <div id="s3name"></div>
-      <div id="s3tag">SEEKHO • SAMJHO • BADHO</div>
-    </div>
-  </div>
-</div>
-<script>
-(function(){
-  let logo=document.getElementById("s3logo");
-  let wrap=document.getElementById("s3wrap");
-
-  // 1) Beech se boond -> pura logo
-  setTimeout(()=>{
-    logo.style.transform="scale(1)";
-    logo.style.borderRadius="0";
-    logo.style.opacity=1;
-  },100);
-
-  // 2) Logo left hat-ta jayega, naam saath-saath likha jayega
-  setTimeout(function(){
-    let name=document.getElementById("s3name");
-    let text="Learner Babu",i=0;
-    (function type(){
-      if(i<text.length){
-        let s=document.createElement("span");
-        s.className=i<7?"l":"b";
-        s.innerText=text[i++];
-        name.appendChild(s);
-        setTimeout(type,130);
-      }else{
-        document.getElementById("s3tag").style.opacity=1;
-        // 3) Dono saath me upar jaakar adjust
-        setTimeout(()=>{
-          wrap.style.left="12px";
-          wrap.style.top="10px";
-          wrap.style.transform="scale(.42)";
-          setTimeout(()=>{
-            let sp=document.getElementById("splash3");
-            sp.style.opacity=0;
-            setTimeout(()=>sp.remove(),650);
-          },1500);
-        },600);
-      }
-    })();
-  },1500);
-})();
-</script>
-  <style>
-#splash,#splash2,#splash3{display:none!important}
-#splash4{position:fixed;inset:0;background:white;z-index:800;transition:opacity .6s}
-#s4logo{position:absolute;left:50%;top:42%;width:270px;transform:translate(-50%,-50%) scale(.01);border-radius:50%;opacity:0;transition:all 1.2s ease-in-out}
-#s4name{position:absolute;left:52%;top:42%;transform:translateY(-50%);font-size:36px;font-weight:900;white-space:nowrap;transition:all 1.2s ease-in-out}
-#s4name .l{color:#0039a6}#s4name .b{color:#00a651}
-#s4tag{position:absolute;left:18px;top:172px;color:#555;letter-spacing:2px;font-size:12px;opacity:0;transition:opacity .8s;white-space:nowrap}
-</style>
-<div id="splash4">
-  <img id="s4logo" src="IMG-20261227-WA4171.jpg" alt="Learner Babu">
-  <div id="s4name"></div>
-  <div id="s4tag">SEEKHO • SAMJHO • BADHO</div>
-</div>
-<script>
-(function(){
-  let logo=document.getElementById("s4logo");
-  let name=document.getElementById("s4name");
-
-  // 1) Center se boond -> ekdam bada logo
-  setTimeout(()=>{
-    logo.style.transform="translate(-50%,-50%) scale(1)";
-    logo.style.borderRadius="0";
-    logo.style.opacity=1;
-  },100);
-
-  // 2) Logo side me ghisakta jayega, naam bagal me likha jayega
-  setTimeout(()=>{
-    logo.style.left="27%";
-    logo.style.width="170px";
-    let text="Learner Babu",i=0;
-    setTimeout(function type(){
-      if(i<text.length){
-        let s=document.createElement("span");
-        s.className=i<7?"l":"b";
-        s.innerText=text[i++];
-        name.appendChild(s);
-        setTimeout(type,140);
-      }else{
-        // 3) Logo upar, naam just uske neeche
-        setTimeout(()=>{
-          logo.style.left="16px";
-          logo.style.top="12px";
-          logo.style.width="115px";
-          logo.style.transform="none";
-          name.style.left="16px";
-          name.style.top="132px";
-          name.style.transform="none";
-          name.style.fontSize="32px";
-          setTimeout(()=>{
-            document.getElementById("s4tag").style.opacity=1;
-            setTimeout(()=>{
-              let sp=document.getElementById("splash4");
-              sp.style.opacity=0;
-              setTimeout(()=>sp.remove(),650);
-            },1100);
-          },1300);
-        },500);
-      }
-    },500);
-  },1500);
-})();
-</script>
-  <style>
-#splash,#splash2,#splash3,#splash4,#splash5,#splash6{display:none!important}
-#splash7{position:fixed;inset:0;background:white;z-index:1100;display:flex;align-items:center;justify-content:center;transition:opacity .6s}
-#s7logo{width:300px;max-width:85vw;transform:scale(.01);border-radius:50%;opacity:0;transition:all 1.2s ease-out}
-</style>
-<div id="splash7">
-  <img id="s7logo" src="IMG-20261227-WA4171.jpg" alt="Learner Babu">
-</div>
-<script>
-(function(){
-  let logo=document.getElementById("s7logo");
-  setTimeout(()=>{
-    logo.style.transform="scale(1)";
-    logo.style.borderRadius="0";
-    logo.style.opacity=1;
-  },100);
-  setTimeout(()=>{
-    let sp=document.getElementById("splash7");
-    sp.style.opacity=0;
-    setTimeout(()=>sp.remove(),650);
-  },4000);
-})();
-</script>
-  <style>
-#splash,#splash2,#splash3,#splash4,#splash5,#splash6,#splash7,#splash8,#splash9{display:none!important}
-#splash10{position:fixed;inset:0;background:white;z-index:1400;display:flex;align-items:center;justify-content:center;transition:opacity .6s}
-#s10wrap{position:relative;width:340px;height:340px;max-width:92vw;max-height:92vw}
-#s10logo{position:absolute;left:50%;top:50%;width:270px;max-width:78vw;transform:translate(-50%,-50%) scale(.01);border-radius:50%;opacity:0;transition:all 1.2s ease-out}
-.dot{position:absolute;width:9px;height:9px;border-radius:50%;opacity:0;animation:timtim 1s ease-in-out infinite}
-@keyframes timtim{
-  0%,100%{opacity:0;transform:scale(.4)}
-  50%{opacity:1;transform:scale(1.3)}
-}
-</style>
-<div id="splash10">
-  <div id="s10wrap">
-    <img id="s10logo" src="IMG-20261227-WA4171.jpg" alt="Learner Babu">
-  </div>
-</div>
-<script>
-(function(){
-  let logo=document.getElementById("s10logo");
-  let wrap=document.getElementById("s10wrap");
-  let rang=["#0039a6","#00a651","#ffd60a","#ff7b00"];
-
-  setTimeout(()=>{
-    logo.style.transform="translate(-50%,-50%) scale(1)";
-    logo.style.borderRadius="0";
-    logo.style.opacity=1;
-  },100);
-
-  // Logo ke chaaron bagal dot banao
-  setTimeout(()=>{
-    let size=wrap.offsetWidth;
-    let beech=size/2, doori=size/2-8;
-    for(let i=0;i<28;i++){
-      let kon=(i/28)*2*Math.PI;
-      let d=document.createElement("div");
-      d.className="dot";
-      d.style.left=(beech+doori*Math.cos(kon)-4)+"px";
-      d.style.top=(beech+doori*Math.sin(kon)-4)+"px";
-      d.style.background=rang[i%4];
-      d.style.animationDelay=(i*0.09)+"s";
-      wrap.appendChild(d);
-    }
-  },900);
-
-  setTimeout(()=>{
-    let sp=document.getElementById("splash10");
-    sp.style.opacity=0;
-    setTimeout(()=>sp.remove(),650);
-  },8000);
-})();
-</script>
-  <style>
-body{padding-bottom:75px!important;background:#f4f7fb!important}
-header,nav,.header,.navbar{box-shadow:0 2px 10px rgba(0,0,0,.08)!important}
-.card,.course,.box,section>div{border-radius:16px!important}
-#appbar{position:fixed;left:0;right:0;bottom:0;height:65px;background:white;z-index:900;display:flex;box-shadow:0 -2px 12px rgba(0,0,0,.12)}
-#appbar a{flex:1;text-align:center;text-decoration:none;color:#444;font-size:12px;padding-top:8px;font-weight:700}
-#appbar a span{display:block;font-size:22px}
-#appbar a:first-child{color:#0039a6}
-</style>
-<div id="appbar">
-  <a href="#"><span>🏠</span>Home</a>
-  <a href="#courses"><span>📚</span>Course</a>
-  <a href="#test"><span>📝</span>Test</a>
-  <a href="#profile"><span>👤</span>Profile</a>
-</div>
-<script>
-(function(){
-  // Upar header me jahan purana cap wala logo hai, wahan naya logo lagao
-  let tasveerein=document.querySelectorAll("header img, nav img, .header img, .navbar img, .logo img");
-  tasveerein.forEach(function(img){
-    img.src="IMG-20261227-WA4171.jpg";
-    img.style.width="52px";
-    img.style.height="52px";
-    img.style.objectFit="contain";
-    img.style.borderRadius="50%";
-    img.style.verticalAlign="middle";
-  });
-})();
-</script>
-  <script>
-(function(){
-  let bar=document.getElementById("appbar");
-  if(bar){
-    bar.style.display="none";
-    setTimeout(()=>{ bar.style.display="flex"; },8100);
-  }
-})();
-  </script>
-  <script>
-(function(){
-  // 1) Cap emoji hatao, tumhara logo lagao
-  let logoBox=document.querySelector(".logo");
-  if(logoBox){
-    logoBox.innerHTML='<img src="IMG-20261227-WA4171.jpg" style="width:46px;height:46px;object-fit:contain;border-radius:50%;vertical-align:middle;background:white"> LEARNER <span style="color:#ffd60a">BABU</span>';
-  }
-
-  // 2) Neeche wale button ko page se jodo
-  let screens=document.querySelectorAll(".screen");
-  function pageKholo(shabd){
-    let mila=null;
-    screens.forEach(function(s){
-      if(s.id.toLowerCase().includes(shabd)) mila=s;
-    });
-    if(mila){
-      screens.forEach(s=>s.classList.remove("active"));
-      mila.classList.add("active");
-      window.scrollTo(0,0);
-    }
-    return mila;
-  }
-  let button=document.querySelectorAll("#appbar a");
-  let kaam=["home","course","test","profile"];
-  button.forEach(function(b,i){
-    b.onclick=function(e){
-      e.preventDefault();
-      if(!pageKholo(kaam[i]) && i==1) pageKholo("class");
-      button.forEach(x=>x.style.color="#444");
-      b.style.color="#0039a6";
-    };
-  });
-
-  // 3) Search kaam kare: jo likho, wahi class dikhe
-  let khoj=document.querySelector(".search input, input[type=search], input[placeholder]");
-  if(khoj){
-    khoj.oninput=function(){
-      let shabd=khoj.value.toLowerCase();
-      document.querySelectorAll(".screen.active *").forEach(function(el){
-        if(el.children.length==0 && /class\s*\d/i.test(el.innerText||"")){
-          let dabba=el.closest("div");
-          if(dabba) dabba.style.display=el.innerText.toLowerCase().includes(shabd)?"":"none";
-        }
-      });
-    };
-  }
-})();
-  </script>
-  <style>
-#loginTab{display:flex;gap:8px;margin-bottom:12px}
-#loginTab button{flex:1;padding:11px;border:1.5px solid #0039a6;border-radius:12px;background:white;color:#0039a6;font-weight:700}
-#loginTab button.chuna{background:#0039a6;color:white}
-#googleBtn{width:100%;padding:13px;margin-top:12px;border:1.5px solid #ddd;border-radius:12px;background:white;font-size:15px;font-weight:700}
-</style>
-<script>
-(function(){
-  let form=document.getElementById("loginForm");
-  if(!form) return;
-
-  // Email / Mobile ke button lagao
-  let tab=document.createElement("div");
-  tab.id="loginTab";
-  tab.innerHTML='<button id="tabEmail" class="chuna">📧 Email</button><button id="tabMobile">📱 Mobile</button>';
-  form.insertBefore(tab, form.children[1]);
-
-  // Email wala dabba banao
-  let email=document.createElement("input");
-  email.id="liEmail"; email.type="email"; email.placeholder="Email ID";
-  let mobile=document.getElementById("liMobile");
-  form.insertBefore(email, mobile);
-  mobile.classList.add("chhupa");
-
-  // Google button lagao
-  let g=document.createElement("button");
-  g.id="googleBtn"; g.innerHTML="G &nbsp; Google se Login";
-  g.onclick=function(){ alert("Google login ki setting agle step me jodenge, abhi Email se login karo"); };
-  form.appendChild(g);
-
-  let tareeka="email";
-  tabEmail.onclick=function(){
-    tareeka="email";
-    tabEmail.classList.add("chuna"); tabMobile.classList.remove("chuna");
-    email.classList.remove("chhupa"); mobile.classList.add("chhupa");
-  };
-  tabMobile.onclick=function(){
-    tareeka="mobile";
-    tabMobile.classList.add("chuna"); tabEmail.classList.remove("chuna");
-    mobile.classList.remove("chhupa"); email.classList.add("chhupa");
-  };
-
-  // Register me Email ka dabba bhi lagao
-  let re=document.getElementById("registerForm");
-  let reEmail=document.createElement("input");
-  reEmail.id="reEmail"; reEmail.type="email"; reEmail.placeholder="Email ID";
-  re.insertBefore(reEmail, document.getElementById("reMobile"));
-
-  // Register: email aur mobile dono se account bane
-  window.registerKaro=function(){
-    let naam=reNaam.value.trim(), em=reEmail.value.trim().toLowerCase(),
-        m=reMobile.value.trim(), p=rePass.value;
-    if(!naam||!em.includes("@")||m.length<10||!p)
-      return alert("Naam, sahi Email, mobile number aur password, sab bharo");
-    let data=JSON.stringify({naam:naam,pass:p});
-    localStorage.setItem("lb_"+em,data);
-    localStorage.setItem("lb_"+m,data);
-    alert("Register ho gaya, ab Email ya Mobile, kisi se bhi Login karo");
-    formBadlo("loginForm");
-  };
-
-  // Login: email ya mobile, dono chalega
-  window.loginKaro=function(){
-    let id=(tareeka=="email"?email.value.trim().toLowerCase():mobile.value.trim());
-    let data=JSON.parse(localStorage.getItem("lb_"+id)||"null");
-    if(!data) return alert("Ye register nahi hai, pehle New Register karo");
-    if(data.pass!==liPass.value) return alert("Password galat hai");
-    localStorage.setItem("lb_login",id);
-    document.getElementById("loginPage").classList.add("chhupa");
-    alert("Welcome, "+data.naam+"!");
-  };
-})();
-</script>
-  <script>
-(function(){
-  function logoutJodo(){
-    document.querySelectorAll("button,a,div,span").forEach(function(el){
-      if(el.children.length==0 && /logout|log out/i.test(el.innerText||"")){
-        el.onclick=function(e){
-          e.preventDefault();
-          e.stopPropagation();
-          localStorage.removeItem("lb_login");
-          formBadlo("loginForm");
-          document.getElementById("loginPage").classList.remove("chhupa");
-        };
-      }
-    });
-  }
-  logoutJodo();
-  setTimeout(logoutJodo,1000);
-})();
-  </script>
-<style>
-#loginPage,#authPage,#ownerPanel{display:none!important}
-#finalAuth{position:fixed;inset:0;background:#f4f7fb;z-index:1200;overflow:auto;display:flex;justify-content:center;padding:70px 16px 24px}
-#finalAuth .kona{position:absolute;top:14px;right:14px;width:56px;height:56px;object-fit:contain;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-#finalAuth .dabba{background:#fff;width:100%;max-width:380px;height:fit-content;border-radius:20px;padding:24px 20px;box-shadow:0 8px 30px rgba(0,0,0,.12);text-align:center}
-#finalAuth .badaLogo{width:88px;height:88px;object-fit:contain;border-radius:50%}
-#finalAuth h2{margin:8px 0 14px;color:#0039a6}
-#finalAuth input,#finalAuth textarea{width:100%;padding:12px;margin:6px 0;border:1.5px solid #ddd;border-radius:12px;font-size:15px;box-sizing:border-box;font-family:inherit}
-#finalAuth .mainBtn{width:100%;padding:14px;margin-top:10px;border:0;border-radius:12px;background:#0039a6;color:#fff;font-size:16px;font-weight:700}
-#finalAuth .googleBtn{width:100%;padding:13px;margin-top:12px;border:1.5px solid #ddd;border-radius:12px;background:#fff;font-size:15px;font-weight:700}
-#finalAuth .link{color:#0039a6;font-weight:700;cursor:pointer}
-#finalAuth p{font-size:14px;color:#555}
-#photoPreview{width:84px;height:84px;border-radius:50%;object-fit:cover;background:#eef3ff;display:none;margin:6px auto}
-#userChip{position:fixed;top:64px;right:10px;z-index:950;background:#fff;border-radius:30px;padding:5px 12px 5px 5px;display:flex;align-items:center;gap:8px;box-shadow:0 3px 12px rgba(0,0,0,.18);font-weight:700;font-size:13px;cursor:pointer;max-width:55vw}
-#userChip img,#userChip .bachcha{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#ffe9a8;display:flex;align-items:center;justify-content:center;font-size:20px}
-#profilePage,#ownerPage{position:fixed;inset:0;background:#f4f7fb;z-index:1250;overflow:auto;padding:18px}
-#profilePage .dabba,#ownerPage .dabba{background:#fff;max-width:420px;margin:0 auto;border-radius:20px;padding:22px;box-shadow:0 8px 30px rgba(0,0,0,.12)}
-#profilePage input,#profilePage textarea{width:100%;padding:12px;margin:6px 0;border:1.5px solid #ddd;border-radius:12px;font-size:15px;box-sizing:border-box;font-family:inherit}
-#profilePage .mainBtn,#ownerPage .mainBtn{width:100%;padding:14px;margin-top:10px;border:0;border-radius:12px;background:#0039a6;color:#fff;font-size:16px;font-weight:700}
-#profilePhoto{width:96px;height:96px;border-radius:50%;object-fit:cover;background:#ffe9a8;display:block;margin:0 auto;font-size:56px;text-align:center;line-height:96px}
-.chhupa{display:none!important}
-</style>
-
-<div id="finalAuth" class="chhupa">
-  <img class="kona" src="IMG-20261227-WA4171.jpg" alt="Learner Babu">
-  <div class="dabba">
-    <img class="badaLogo" src="IMG-20261227-WA4171.jpg" alt="Learner Babu">
-
-    <div id="fLogin">
-      <h2>Login Karo</h2>
-      <input id="fId" type="text" placeholder="Mobile Number ya Owner Email">
-      <input id="fPass" type="password" placeholder="Password">
-      <button class="mainBtn" onclick="fLoginKaro()">📱 Mobile se Login</button>
-      <button class="googleBtn" onclick="alert('Google login ki setting agle step me jodenge')">G &nbsp; Google se Login</button>
-      <p><span class="link" onclick="fForm('fForgot')">Forgot Password?</span></p>
-      <p>Account nahi hai? <span class="link" onclick="fForm('fRegister')">New Register</span></p>
-    </div>
-
-    <div id="fRegister" class="chhupa">
-      <h2>New Register</h2>
-      <img id="photoPreview" alt="">
-      <input id="fPhoto" type="file" accept="image/*">
-      <input id="fNaam" type="text" placeholder="Pura Naam">
-      <textarea id="fPata" placeholder="Pura Pata (Address)"></textarea>
-      <input id="fPin" type="tel" maxlength="6" placeholder="Pin Code">
-      <input id="fMobile" type="tel" placeholder="Mobile Number">
-      <input id="fEmail" type="email" placeholder="Email ID">
-      <input id="fRegPass" type="password" placeholder="Password Banao">
-      <input id="fConfirm" type="password" placeholder="Confirm Password">
-      <button class="mainBtn" onclick="fRegisterKaro()">Register Karo</button>
-      <p>Pehle se account hai? <span class="link" onclick="fForm('fLogin')">Login</span></p>
-    </div>
-
-    <div id="fForgot" class="chhupa">
-      <h2>Forgot Password</h2>
-      <input id="fFoMobile" type="tel" placeholder="Mobile Number">
-      <input id="fFoPass" type="password" placeholder="Naya Password">
-      <button class="mainBtn" onclick="fPasswordBadlo()">Password Badlo</button>
-      <p><span class="link" onclick="fForm('fLogin')">Login par wapas jao</span></p>
-    </div>
-  </div>
-</div>
-
-<div id="userChip" class="chhupa" onclick="profileKholo()"></div>
-
-<div id="profilePage" class="chhupa">
-  <div class="dabba">
-    <h2 style="color:#0039a6;text-align:center">Meri Profile</h2>
-    <div id="profilePhoto">🧒</div>
-    <input id="pPhoto" type="file" accept="image/*">
-    <input id="pNaam" type="text" placeholder="Pura Naam">
-    <textarea id="pPata" placeholder="Pura Pata"></textarea>
-    <input id="pPin" type="tel" maxlength="6" placeholder="Pin Code">
-    <input id="pMobile" type="tel" placeholder="Mobile Number" readonly>
-    <input id="pEmail" type="email" placeholder="Email ID">
-    <button class="mainBtn" onclick="profileSave()">Save Karo</button>
-    <button class="mainBtn" style="background:#666" onclick="document.getElementById('profilePage').classList.add('chhupa')">Band Karo</button>
-    <button class="mainBtn" style="background:#d62828" onclick="fLogout()">Logout</button>
-  </div>
-</div>
-
-<div id="ownerPage" class="chhupa">
-  <div class="dabba">
-    <h2 style="color:#0039a6">👑 Owner Panel</h2>
-    <div id="ownerList"></div>
-    <button class="mainBtn" onclick="document.getElementById('ownerPage').classList.add('chhupa')">Homepage Dekho</button>
-    <button class="mainBtn" style="background:#d62828" onclick="fLogout()">Logout</button>
-  </div>
-</div>
-
-<script>
-let OWNER_EMAIL="ashishkr87576357@gmail.com";
-let fPhotoData="";
-
-function fForm(id){
-  ["fLogin","fRegister","fForgot"].forEach(x=>document.getElementById(x).classList.add("chhupa"));
-  document.getElementById(id).classList.remove("chhupa");
-  document.getElementById("finalAuth").scrollTop=0;
-}
-fPhoto.onchange=function(){
-  let file=this.files[0]; if(!file) return;
-  let r=new FileReader();
-  r.onload=e=>{ fPhotoData=e.target.result;
-    photoPreview.src=fPhotoData; photoPreview.style.display="block"; };
-  r.readAsDataURL(file);
-};
-function fRegisterKaro(){
-  let m=fMobile.value.trim();
-  if(!fNaam.value.trim()||!fPata.value.trim()||fPin.value.trim().length!=6||m.length<10||!fEmail.value.includes("@")||!fRegPass.value)
-    return alert("Naam, Pata, 6 ank ka Pin Code, Mobile, Email aur Password, sab sahi bharo");
-  if(fRegPass.value!==fConfirm.value) return alert("Password aur Confirm Password ek jaise nahi hain");
-  let data={naam:fNaam.value.trim(),pata:fPata.value.trim(),pin:fPin.value.trim(),
-    mobile:m,email:fEmail.value.trim().toLowerCase(),pass:fRegPass.value,photo:fPhotoData};
-  localStorage.setItem("lb_"+m,JSON.stringify(data));
-  alert("Register ho gaya, ab Login karo");
-  fForm("fLogin");
-}
-function chipDikhao(data){
-  let chip=document.getElementById("userChip");
-  chip.innerHTML=(data.photo?'<img src="'+data.photo+'">':'<span class="bachcha">🧒</span>')
-    +"<span>"+data.naam+"</span>";
-  chip.classList.remove("chhupa");
-}
-function fLoginKaro(){
-  let id=fId.value.trim().toLowerCase();
-  if(id===OWNER_EMAIL){
-    if(!fPass.value) return alert("Owner password likho");
-    localStorage.setItem("lb_login",id);
-    document.getElementById("finalAuth").classList.add("chhupa");
-    chipDikhao({naam:"Owner",photo:"IMG-20261227-WA4171.jpg"});
-    let list="";
-    Object.keys(localStorage).filter(k=>k.startsWith("lb_")&&k!="lb_login").forEach(function(k){
-      try{ let d=JSON.parse(localStorage.getItem(k));
-        list+="<p><b>"+d.naam+"</b><br>"+(d.mobile||"")+"<br>"+(d.email||"")+"<br>"+(d.pata||"")+" - "+(d.pin||"")+"</p><hr>";
-      }catch(e){}
-    });
-    ownerList.innerHTML=list||"<p>Abhi koi student register nahi hua hai.</p>";
-    document.getElementById("ownerPage").classList.remove("chhupa");
-    return;
-  }
-  let data=JSON.parse(localStorage.getItem("lb_"+id)||"null");
-  if(!data) return alert("Ye number register nahi hai, pehle New Register karo");
-  if(data.pass!==fPass.value) return alert("Password galat hai");
-  localStorage.setItem("lb_login",id);
-  document.getElementById("finalAuth").classList.add("chhupa");
-  chipDikhao(data);
-  alert("Welcome, "+data.naam+"!");
-}
-function fPasswordBadlo(){
-  let m=fFoMobile.value.trim();
-  let data=JSON.parse(localStorage.getItem("lb_"+m)||"null");
-  if(!data) return alert("Ye number register nahi hai");
-  if(!fFoPass.value) return alert("Naya password likho");
-  data.pass=fFoPass.value;
-  localStorage.setItem("lb_"+m,JSON.stringify(data));
-  alert("Password badal gaya, ab Login karo");
-  fForm("fLogin");
-}
-function profileKholo(){
-  let id=localStorage.getItem("lb_login");
-  if(id===OWNER_EMAIL){ document.getElementById("ownerPage").classList.remove("chhupa"); return; }
-  let d=JSON.parse(localStorage.getItem("lb_"+id)||"null"); if(!d) return;
-  pNaam.value=d.naam||""; pPata.value=d.pata||""; pPin.value=d.pin||"";
-  pMobile.value=d.mobile||id; pEmail.value=d.email||"";
-  profilePhoto.innerHTML=d.photo?'<img src="'+d.photo+'" style="width:96px;height:96px;border-radius:50%;object-fit:cover">':"🧒";
-  document.getElementById("profilePage").classList.remove("chhupa");
-}
-pPhoto.onchange=function(){
-  let file=this.files[0]; if(!file) return;
-  let r=new FileReader();
-  r.onload=e=>{
-    let id=localStorage.getItem("lb_login");
-    let d=JSON.parse(localStorage.getItem("lb_"+id));
-    d.photo=e.target.result;
-    localStorage.setItem("lb_"+id,JSON.stringify(d));
-    profileKholo(); chipDikhao(d);
-  };
-  r.readAsDataURL(file);
-};
-function profileSave(){
-  let id=localStorage.getItem("lb_login");
-  let d=JSON.parse(localStorage.getItem("lb_"+id));
-  d.naam=pNaam.value.trim(); d.pata=pPata.value.trim();
-  d.pin=pPin.value.trim(); d.email=pEmail.value.trim().toLowerCase();
-  localStorage.setItem("lb_"+id,JSON.stringify(d));
-  chipDikhao(d);
-  alert("Profile save ho gayi");
-  document.getElementById("profilePage").classList.add("chhupa");
-}
-function fLogout(){
-  localStorage.removeItem("lb_login");
-  document.getElementById("userChip").classList.add("chhupa");
-  document.getElementById("profilePage").classList.add("chhupa");
-  document.getElementById("ownerPage").classList.add("chhupa");
-  fForm("fLogin");
-  document.getElementById("finalAuth").classList.remove("chhupa");
-}
-(function(){
-  let id=localStorage.getItem("lb_login");
-  if(!id){
-    document.getElementById("finalAuth").classList.remove("chhupa");
-  }else if(id===OWNER_EMAIL){
-    chipDikhao({naam:"Owner",photo:"IMG-20261227-WA4171.jpg"});
-  }else{
-    let d=JSON.parse(localStorage.getItem("lb_"+id)||"null");
-    if(d) chipDikhao(d);
-    else document.getElementById("finalAuth").classList.remove("chhupa");
-  }
-})();
-</script>
-<script>
-(function(){
-  let box=document.getElementById("fLogin");
-  if(box){
-    let heading=box.querySelector("h2");
-    if(heading) heading.remove();
-  }
-  let idBox=document.getElementById("nId");
-  if(idBox) idBox.placeholder="Mobile Number";
-  // Kahin owner likha dikhe to hata do
-  document.querySelectorAll("#ownerPage h2").forEach(function(el){
-    el.innerText="Control Panel";
-  });
-})();
-</script>
-<style>
-#loginChoice{display:flex;gap:8px;margin-bottom:12px}
-#loginChoice button{flex:1;padding:12px 6px;border:1.5px solid #0039a6;border-radius:12px;background:#fff;color:#0039a6;font-weight:700;font-size:14px}
-#loginChoice button.chuna{background:#0039a6;color:#fff}
-#galtiMsg{color:#d62828;font-size:13px;min-height:18px}
-</style>
-<script>
-(function(){
-  function lagao(){
-    let box=document.getElementById("fLogin");
-    if(!box) return false;
-    box.innerHTML=`
-      <div id="loginChoice">
-        <button id="choiceMobile" class="chuna">📱 Mobile Login</button>
-        <button id="choiceGoogle">G Google Login</button>
-      </div>
-      <input id="nId" type="tel" placeholder="Mobile Number">
-      <input id="nPass" type="password" placeholder="Password">
-      <div id="galtiMsg"></div>
-      <button class="mainBtn" onclick="nayaLogin()">Login</button>
-      <p id="forgotLine" class="chhupa">Password bhool gaye?
-        <span class="link" onclick="fForm('fForgot')">Forgot Password</span></p>
-      <p>Don't have an account?
-        <span class="link" onclick="fForm('fRegister')">New Register</span></p>`;
-
-    let tareeka="mobile";
-    choiceMobile.onclick=function(){
-      tareeka="mobile";
-      choiceMobile.classList.add("chuna"); choiceGoogle.classList.remove("chuna");
-      nId.type="tel"; nId.placeholder="Mobile Number";
-    };
-    choiceGoogle.onclick=function(){
-      tareeka="google";
-      choiceGoogle.classList.add("chuna"); choiceMobile.classList.remove("chuna");
-      nId.type="email"; nId.placeholder="Email ID";
-    };
-
-    window.nayaLogin=function(){
-      let id=nId.value.trim().toLowerCase();
-      let galti=parseInt(localStorage.getItem("lb_galti")||"0");
-      function galat(){
-        galti++; localStorage.setItem("lb_galti",galti);
-        galtiMsg.innerText="Password galat hai ("+galti+" baar)";
-        if(galti>=2) document.getElementById("forgotLine").classList.remove("chhupa");
-      }
-      if(tareeka==="google" && id==="ashishkr87576357@gmail.com"){
-        if(!nPass.value) return alert("Password likho");
-        localStorage.setItem("lb_login",id);
-        localStorage.setItem("lb_time",Date.now());
-        document.getElementById("finalAuth").classList.add("chhupa");
-        chipDikhao({naam:"Ashish",photo:"IMG-20261227-WA4171.jpg"});
-        let h=document.querySelector("#ownerPage h2");
-        if(h) h.innerText="Control Panel";
-        document.getElementById("ownerPage").classList.remove("chhupa");
-        return;
-      }
-      let data=null;
-      if(tareeka==="mobile"){
-        data=JSON.parse(localStorage.getItem("lb_"+id)||"null");
-      }else{
-        Object.keys(localStorage).forEach(function(k){
-          try{ let d=JSON.parse(localStorage.getItem(k));
-            if(d && d.email===id) data=d; }catch(e){}
-        });
-      }
-      if(!data) return alert("Ye register nahi hai, pehle New Register karo");
-      if(data.pass!==nPass.value) return galat();
-      localStorage.setItem("lb_galti","0");
-      localStorage.setItem("lb_login",data.mobile||id);
-      localStorage.setItem("lb_time",Date.now());
-      document.getElementById("finalAuth").classList.add("chhupa");
-      chipDikhao(data);
-      alert("Welcome, "+data.naam+"!");
-    };
-    return true;
-  }
-  if(!lagao()){
-    let t=setInterval(function(){ if(lagao()) clearInterval(t); },500);
-  }
-})();
-</script>
-<script>
-(function(){
-  function puranaHatao(){
-    document.querySelectorAll("h1,h2,h3,p,div,span").forEach(function(el){
-      if(el.closest("#finalAuth")) return;
-      let text=(el.innerText||"").trim();
-      if(text==="Mobile Number se Login" || text.includes("Pehle register karo")){
-        let dabba=el;
-        // Upar chadhte jao jab tak pura dabba na mile
-        while(dabba.parentElement &&
-              dabba.parentElement!==document.body &&
-              !dabba.parentElement.classList.contains("screen")){
-          dabba=dabba.parentElement;
-          if(dabba.querySelector("input") && dabba.querySelector("button")) break;
-        }
-        if(dabba && !dabba.closest("#finalAuth")) dabba.remove();
-      }
-    });
-  }
-  puranaHatao();
-  setTimeout(puranaHatao,800);
-})();
-</script>
-<script>
-(function(){
-  function hatao(){
-    document.querySelectorAll("input").forEach(function(inp){
-      if(inp.closest("#finalAuth")) return;
-      let ph=(inp.placeholder||"").toLowerCase();
-      if(ph.includes("mobile") || ph.includes("password")){
-        let dabba=inp.closest("section") || inp.parentElement;
-        while(dabba && dabba.parentElement!==document.body &&
-              dabba.querySelectorAll("input").length<3){
-          dabba=dabba.parentElement;
-        }
-        if(dabba && !dabba.closest("#finalAuth")) dabba.remove();
-      }
-    });
-  }
-  hatao();
-  let t=setInterval(hatao,1000);
-  setTimeout(function(){clearInterval(t);},6000);
-})()
-</script>
-  <style>
-#finalAuth{z-index:99999!important}
-</style>
-<script>
-setInterval(function(){
-  document.querySelectorAll(".screen,section").forEach(function(s){
-    if(s.id!=="finalAuth" && !s.closest("#finalAuth") &&
-       (s.innerText||"").includes("Mobile Number se Login")){
-      s.style.display="none";
-    }
-  });
-},500);
-        </script>
-  <script>
-setInterval(function(){
-  var m=document.getElementById("mNum");
-  if(m && m.parentElement) m.parentElement.remove();
-},300);
-  </script>
-</body>
-</html>
+</body></html>
