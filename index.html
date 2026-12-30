@@ -78,4 +78,12 @@ ring.style.borderBottomColor="#fbbc05";
 ring.style.borderLeftColor="#34a853";
 ring.style.animation="spin 1s linear infinite";
   </script>
+  <style id="noBlink">#splash{opacity:1!important}</style>
+<script>
+setTimeout(function(){
+noBlink.remove();
+splash.style.opacity="0";
+setTimeout(function(){splash.style.display="none"},650);
+},6000);
+</script>
 </body></html>   
