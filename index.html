@@ -163,4 +163,54 @@ tabM.style.background=n==1?"#16a34a":"#fff";tabM.style.color=n==1?"#fff":"#333";
 tabG.style.background=n==2?"#16a34a":"#fff";tabG.style.color=n==2?"#fff":"#333"};
 tab(1);
   </script>
+  <div id="odash" style="display:none;background:#fff;border-radius:16px;padding:16px;max-width:400px;margin:14px auto;text-align:left">
+<h2 style="background:linear-gradient(90deg,#0033cc,#00a2ff);color:#fff;padding:10px;border-radius:12px;text-align:center">👑 LEARNERS Owner Dashboard</h2>
+<div id="mods" style="display:grid;grid-template-columns:1fr 1fr;gap:8px"></div>
+<div id="modBox" style="margin-top:12px"></div>
+<button style="background:#dc2626" onclick="odash.style.display='none'">Logout</button>
+</div>
+<script>
+role2.style.display="none";
+let taps=0,timer;
+document.querySelector("body div img").onclick=function(){
+taps++;clearTimeout(timer);timer=setTimeout(()=>taps=0,2000);
+if(taps>=7){taps=0;let e=prompt("Owner Email daalo");if(!e)return;
+let p=prompt("Owner Password daalo");
+if(p=="owner123"){odash.style.display="block";odash.scrollIntoView();alert("Welcome Owner! 👑")}
+else alert("Galat password")}};
+let modules=["📊 Dashboard","🎓 Students","👨‍🏫 Faculty","📚 Courses","📖 Subjects","📑 Chapters","🎬 Videos","📄 PDFs","📝 Tests","🔴 Live Classes","💳 Payments","✅ Enrollments","📈 Reports","⚙️ Settings"];
+mods.innerHTML=modules.map(m=>`<button style="background:#123a8f;font-size:14px" onclick="openMod('${m}')">${m}</button>`).join("");
+function openMod(m){
+if(m.includes("Faculty")){modBox.innerHTML=`<h3>👨‍🏫 Faculty Management</h3>
+<input id="fn" placeholder="Teacher naam"><input id="fm" placeholder="Teacher mobile/email">
+<input id="fp" placeholder="Teacher password"><input id="fs" placeholder="Subject / Course">
+<button style="background:#16a34a" onclick="T.push({n:fn.value,m:fm.value,p:fp.value});saveT();openMod('Faculty')">Faculty Add Karo</button>
+<div>${T.map((t,i)=>`<p><b>${t.n}</b> ${t.m} <button style="width:auto;background:red;padding:5px" onclick="T.splice(${i},1);saveT();openMod('Faculty')">Delete</button></p>`).join("")||"Koi faculty nahi"}</div>`;return}
+if(m.includes("Students")){let u=users();modBox.innerHTML="<h3>🎓 Students ("+u.length+")</h3>"+(u.map(x=>"<p>"+x.id+"</p>").join("")||"Abhi koi student register nahi");return}
+if(m.includes("Dashboard")){modBox.innerHTML="<h3>📊 Overview</h3><p>Students: "+users().length+"</p><p>Faculty: "+T.length+"</p>";return}
+modBox.innerHTML="<h3>"+m+"</h3><p>Ye section agle step me Firebase ke saath live hoga.</p>"}
+</script><script>
+let DB=JSON.parse(localStorage.getItem("DB2")||"{}");
+function saveDB(){localStorage.setItem("DB2",JSON.stringify(DB))}
+window.openMod=function(m){
+let key=m.replace(/[^a-zA-Z]/g,"");
+if(m.includes("Faculty")){modBox.innerHTML=`<h3>👨‍🏫 Faculty</h3>
+<input id="fn" placeholder="Teacher naam"><input id="fm" placeholder="Mobile/Email">
+<input id="fp" placeholder="Password"><input id="fs" placeholder="Subject/Course">
+<button style="background:#16a34a" onclick="T.push({n:fn.value,m:fm.value,p:fp.value});saveT();openMod('Faculty')">Add Karo</button>`+
+T.map((t,i)=>`<p><b>${t.n}</b> ${t.m} <button style="width:auto;background:red;padding:5px" onclick="T.splice(${i},1);saveT();openMod('Faculty')">Delete</button></p>`).join("");return}
+if(m.includes("Students")){let u=users();modBox.innerHTML="<h3>🎓 Students ("+u.length+")</h3>"+(u.map((x,i)=>`<p>${x.id} <button style="width:auto;background:red;padding:5px" onclick="let a=users();a.splice(${i},1);localStorage.setItem('users',JSON.stringify(a));openMod('Students')">Delete</button></p>`).join("")||"Koi student nahi");return}
+if(m.includes("Dashboard")||m.includes("Reports")){modBox.innerHTML="<h3>📊 Reports</h3><p>Students: "+users().length+"</p><p>Faculty: "+T.length+"</p>"+Object.keys(DB).map(k=>"<p>"+k+": "+DB[k].length+"</p>").join("");return}
+if(m.includes("Settings")){modBox.innerHTML=`<h3>⚙️ App Settings</h3><p>App Name: <b>LEARNERS</b></p>
+<input id="setNotice" placeholder="Sab students ke liye notice">
+<button style="background:#16a34a" onclick="localStorage.setItem('notice',setNotice.value);alert('Notice save ho gaya')">Notice Save Karo</button>`;return}
+DB[key]=DB[key]||[];
+modBox.innerHTML=`<h3>${m}</h3>
+<input id="in1" placeholder="Naam / Title">
+<input id="in2" placeholder="Detail / Link / Price / Class">
+<button style="background:#16a34a" onclick="DB['${key}'].push({a:in1.value,b:in2.value,on:true});saveDB();openMod('${m}')">Add Karo</button>`+
+(DB[key].map((x,i)=>`<p><b>${x.a}</b><br>${x.b} ${x.on?"✅ Active":"⛔ Band"}
+<button style="width:auto;background:#f59e0b;padding:5px" onclick="DB['${key}'][${i}].on=!DB['${key}'][${i}].on;saveDB();openMod('${m}')">${x.on?"Deactivate":"Activate"}</button>
+<button style="width:auto;background:red;padding:5px" onclick="DB['${key}'].splice(${i},1);saveDB();openMod('${m}')">Delete</button></p>`).join("")||"<p>Abhi khali hai, upar se add karo</p>")};
+</script>
 </body></html>   
