@@ -405,4 +405,22 @@ refreshAnim.style.display="flex";
 setTimeout(()=>refreshAnim.style.display="none",3000);
 }
   </script>
+  <script>
+if(localStorage.getItem("session")){
+refreshAnim.style.display="flex";
+refreshAnim.style.zIndex="999999";
+let stopMain=setInterval(function(){
+document.querySelectorAll("div").forEach(function(d){
+if(d.id=="refreshAnim")return;
+let s=getComputedStyle(d);
+if(s.position=="fixed"&&d.offsetWidth>innerWidth*0.8&&d.offsetHeight>innerHeight*0.8)
+d.style.display="none";
+});
+},50);
+setTimeout(function(){
+clearInterval(stopMain);
+refreshAnim.style.display="none";
+},3000);
+}
+  </script>
 </body></html>   
