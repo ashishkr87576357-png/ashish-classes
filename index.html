@@ -242,4 +242,27 @@ let t=T.find(x=>x.m==m&&x.p==p);
 if(t){fWelcome.textContent="Namaste, "+t.n+" Sir/Ma'am";fpanel.style.display="block";fpanel.scrollIntoView()}else alert("Faculty nahi mila, Owner se add karwao")}
 },2000)};
 </script>
+  <div id="spanel" style="display:none;background:#fff;border-radius:16px;padding:16px;max-width:400px;margin:14px auto;text-align:left">
+<h2 style="background:linear-gradient(90deg,#0033cc,#00a2ff);color:#fff;padding:10px;border-radius:12px;text-align:center">🎓 LEARNERS Student Dashboard</h2>
+<p id="sWelcome"></p>
+<p>📌 <span id="sNotice"></span></p>
+<button style="background:#123a8f" onclick="alert('Courses jald aa rahe hain')">📚 Mere Courses</button>
+<button style="background:#dc2626" onclick="spanel.style.display='none'">Logout</button>
+</div>
+<script>
+let oldLogin=doLogin;
+window.doLogin=function(){
+if(role2.value=="Student"){
+let u=users().find(x=>x.id==uid.value&&x.pass==upass.value);
+if(u){sWelcome.textContent="Welcome! "+u.id;sNotice.textContent=localStorage.getItem("notice")||"Learners me swagat hai!";
+spanel.style.display="block";return}
+alert("Login nahi hua. Pehle New Register karo");return}
+oldLogin()};
+setInterval(function(){
+let open=[odash,apanel,fpanel,spanel].some(p=>p.style.display=="block");
+box.style.display=open?"none":"block";
+document.querySelector("body div").style.display=open?"none":"flex";
+if(open&&window.scrollY>50)window.scrollTo(0,0);
+},300);
+</script>
 </body></html>   
