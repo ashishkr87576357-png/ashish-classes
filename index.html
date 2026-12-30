@@ -283,4 +283,12 @@ if(openKey=="faculty")localStorage.setItem("fName",fWelcome.textContent.replace(
 }else localStorage.removeItem("session");
 },500);
   </script>
+  <script>
+let linkP=[...box.querySelectorAll("p")].find(p=>p.textContent.includes("New Register"));
+linkP.style.cssText="text-align:center;margin:12px 0 4px;font-size:15px;color:#444";
+linkP.innerHTML=`If you have no any account?
+<a href="#" onclick="register();return false" style="color:#16a34a;font-weight:bold;text-decoration:none">Register Here</a>
+<br><br>
+<a href="#" onclick="forgot();return false" style="color:#dc2626;font-weight:bold;text-decoration:none">Forget Password?</a>`;
+  </script>
 </body></html>   
