@@ -535,4 +535,27 @@ applyNewRegister();
 setInterval(applyNewRegister,1000);
 window.register=function(){applyNewRegister();reg.style.display="block";box.style.display="none";window.scrollTo(0,0)};
   </script>
+  <script>
+window.doRegister=function(){
+if(!rName.value||!rMobile.value||!rEmail.value||!rPass.value)
+return alert("Name, Mobile, Email aur Password zaroor bharo");
+if(rPass.value!=rPass2.value)
+return alert("Create Password aur Confirm Password ek jaisa nahi hai");
+let u=users();
+if(u.find(x=>x.id==rMobile.value||x.email==rEmail.value))
+return alert("Ye Mobile/Email pehle se register hai, seedha Login karo");
+u.push({id:rMobile.value,email:rEmail.value,pass:rPass.value,name:rName.value,
+city:rCity.value,state:rState.value,pin:rPin.value,addr:rCity.value+", "+rState.value});
+localStorage.setItem("users",JSON.stringify(u));
+reg.style.display="none";
+box.style.display="block";
+role2.value="Student";uid.value=rMobile.value;upass.value="";
+alert("Register ho gaya 🎉 Ab Login karo");
+window.scrollTo(0,0);
+};
+setInterval(function(){
+let b=[...reg.querySelectorAll("button")].find(x=>/register now/i.test(x.textContent));
+if(b)b.onclick=function(){doRegister()};
+},500);
+        </script>
 </body></html>   
