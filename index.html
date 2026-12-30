@@ -40,4 +40,14 @@ if(r=="Owner"){if(p=="owner123"){panel.style.display="block";showT();panel.scrol
 else if(r=="Teacher"){let t=T.find(x=>x.m==m&&x.p==p);alert(t?"Welcome "+t.n+" Sir/Ma'am":"Teacher nahi mila, Owner se add karwao")}
 else alert("Welcome Student! Mobile: "+m)};
 </script>
+  <script>
+let keep=setInterval(function(){
+splash.style.display="flex";splash.style.opacity="1";
+},100);
+setTimeout(function(){
+clearInterval(keep);
+splash.style.opacity="0";
+setTimeout(function(){splash.style.display="none"},650);
+},6000);
+  </script>
 </body></html>   
