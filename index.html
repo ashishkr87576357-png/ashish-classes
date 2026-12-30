@@ -186,4 +186,82 @@ document.getElementById("hello").innerText="Namaste 🙏 "+(myProfile.name||user
 else document.getElementById("hello").innerText="Padho, Samjho, Aage Badho 🚀";
 if(isOwner)onSnapshot(collection(db,"users"),s=>{students=s.docs.map(d=>({id:d.id,...d.data()}));renderStudents();});});
 </script>
+<style>
+#splash{position:fixed;inset:0;background:linear-gradient(135deg,#0039a6,#0066ff);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:opacity .6s}
+.ring{width:190px;height:190px;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative}
+.ring:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#ff3d00,#ffd60a,#00a651,#00b0ff,#7b2ff7,#ff3d00);animation:ghoom 2.5s linear infinite}
+.ring:after{content:"";position:absolute;inset:9px;border-radius:50%;background:#fff}
+@keyframes ghoom{to{transform:rotate(360deg)}}
+#ped{position:relative;z-index:2;font-size:92px;animation:boond 1.6s ease both}
+@keyframes boond{0%{transform:translateY(-90px) scale(.2);opacity:0;border-radius:50%}55%{transform:translateY(0) scale(1.15);opacity:1}100%{transform:scale(1)}}
+#splash h1{letter-spacing:3px;margin:22px 0 4px}#splash h1 span{color:#ffd60a}
+#doubtBtn{position:fixed;right:16px;bottom:92px;z-index:97;background:#ff7a00;color:#fff;border:0;padding:14px 18px;border-radius:30px;font-weight:bold;box-shadow:0 5px 15px #0004}
+#doubtBox{display:none;position:fixed;inset:0;background:#f2f5ff;z-index:98;padding:16px;overflow:auto}
+</style>
+
+<div id="splash">
+<div class="ring"><div id="ped">🌳</div></div>
+<h1>LEARN<span>ERS</span></h1><p>Padho, Samjho, Aage Badho 🚀</p>
+</div>
+
+<button id="doubtBtn">❓ Doubt Poochho</button>
+<div id="doubtBox">
+<h2>❓ Apna Doubt Poochho</h2>
+<input id="dName" placeholder="👦 Tumhara Naam *">
+<input id="dClass" placeholder="🏫 Class: jaise Class 10 *">
+<input id="dSubject" placeholder="📚 Subject: Maths / Science *">
+<textarea id="dQuestion" rows="5" placeholder="✍️ Apna sawaal yahan likho *"></textarea>
+<button class="bigbtn green" id="dSend">📤 Doubt Bhejo</button>
+<p class="msg" id="dMsg"></p>
+<h3>📋 Bheje hue Doubt</h3><div id="doubtList"></div>
+<button class="bigbtn" onclick="document.getElementById('doubtBox').style.display='none'">← Wapas Jao</button>
+</div>
+
+<script>
+document.title="LEARNERS";
+document.querySelector(".logo").innerHTML="🌳 LEARN<span>ERS</span>";
+setTimeout(function(){var s=document.getElementById("splash");
+s.style.opacity="0";setTimeout(function(){s.remove();},650);},2800);
+document.getElementById("doubtBtn").onclick=function(){
+document.getElementById("doubtBox").style.display="block";};
+</script>
+
+<script type="module">
+import{getApp}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import{getAuth,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import{getFirestore,collection,addDoc,deleteDoc,doc,onSnapshot,serverTimestamp}from"https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+const app=getApp(),auth=getAuth(app),db=getFirestore(app);
+const OWNER="ashishkr87576357@gmail.com";
+let me=null;
+const val=id=>document.getElementById(id).value.trim();
+
+document.getElementById("dSend").onclick=async()=>{
+let m=document.getElementById("dMsg");
+if(!me){m.innerText="❌ Pehle Login karo, phir doubt poochho";return;}
+if(!val("dName")||!val("dClass")||!val("dSubject")||!val("dQuestion")){
+m.innerText="❌ Saari jaankari bharo";return;}
+await addDoc(collection(db,"doubts"),{
+name:val("dName"),class:val("dClass"),subject:val("dSubject"),
+question:val("dQuestion"),uid:me.uid,email:me.email,time:serverTimestamp()});
+document.getElementById("dQuestion").value="";
+m.innerText="🎉 Doubt bhej diya! Teacher jald jawab dega.";};
+
+onAuthStateChanged(auth,user=>{
+me=user;
+let list=document.getElementById("doubtList");
+if(!user){list.innerHTML="<p>Doubt dekhne ke liye Login karo.</p>";return;}
+onSnapshot(collection(db,"doubts"),s=>{
+let all=s.docs.map(d=>({id:d.id,...d.data()}));
+if(user.email!=OWNER)all=all.filter(d=>d.uid==user.uid);
+list.innerHTML=all.length?"":"<p>Abhi koi doubt nahi hai.</p>";
+all.forEach(d=>{
+let div=document.createElement("div");div.className="note";div.style.margin="10px 0";
+div.innerHTML=`<b>🎓 ${d.name}</b> • ${d.class} • ${d.subject}<br>❓ ${d.question}`;
+if(user.email==OWNER){
+let b=document.createElement("button");b.innerText="🗑️ Delete";
+b.className="small";b.style.cssText="background:#e53935;float:right";
+b.onclick=async()=>{if(confirm("Doubt hata dein?"))await deleteDoc(doc(db,"doubts",d.id));};
+div.appendChild(b);}
+list.appendChild(div);});});});
+</script>
 </body></html>
