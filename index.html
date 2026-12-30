@@ -369,4 +369,28 @@ let open=reg.style.display=="block"||[odash,apanel,fpanel,spanel].some(p=>p.styl
 backBtn.style.display=(open&&refreshAnim.style.display!="flex")?"block":"none";
 },300);
   </script>
+  <script>
+let logoImg=document.querySelector("img");
+refreshAnim.innerHTML=`
+<div style="position:relative;width:130px;height:130px">
+<svg width="130" height="130" style="animation:spinRing 1s linear infinite">
+<defs><linearGradient id="ringGrad"><stop offset="0%" stop-color="#0033cc"/><stop offset="100%" stop-color="#00a2ff"/></linearGradient></defs>
+<circle cx="65" cy="65" r="56" fill="none" stroke="url(#ringGrad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="260 92"/>
+</svg>
+${logoImg?`<img src="${logoImg.src}" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:70px;height:70px;object-fit:contain;border-radius:50%">`:`<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:36px">🎓</div>`}
+</div>`;
+if(localStorage.getItem("session")){
+refreshAnim.style.display="flex";
+setTimeout(()=>refreshAnim.style.display="none",1200);
+}
+function fixRegister(){
+document.querySelectorAll("a,button").forEach(function(el){
+if(/register here|register now|new register/i.test(el.textContent)){
+el.onclick=function(e){e.preventDefault();
+reg.style.display="block";box.style.display="none";window.scrollTo(0,0);return false};
+}});
+}
+fixRegister();setInterval(fixRegister,1000);
+window.register=function(){reg.style.display="block";box.style.display="none";window.scrollTo(0,0)};
+  </script>
 </body></html>   
