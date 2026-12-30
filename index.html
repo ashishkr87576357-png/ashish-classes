@@ -143,4 +143,24 @@ if(role2.value=="Teacher"){let t=T.find(x=>x.m==uid.value&&x.p==upass.value);ale
 let u=users().find(x=>x.id==uid.value&&x.pass==upass.value);
 alert(u?"Welcome! Login ho gaya 🎉":"Login nahi hua. Pehle New Register karo")}
    </script>
+  <script>
+tabG.innerHTML='<b><span style="color:#4285f4">G</span><span style="color:#ea4335">o</span><span style="color:#fbbc05">o</span><span style="color:#4285f4">g</span><span style="color:#34a853">l</span><span style="color:#ea4335">e</span></b> Login';
+let topImg=document.querySelector("body>img"),topH=document.querySelector("body>h1");
+let head=document.createElement("div");
+head.style.cssText="display:flex;align-items:center;justify-content:center;gap:14px;max-width:400px;margin:0 auto 10px";
+topImg.style.cssText="width:68px;height:68px;object-fit:contain;background:#fff;border-radius:50%";
+topH.style.cssText="color:#fff;letter-spacing:4px;margin:0;font-size:30px";
+document.body.insertBefore(head,document.body.firstChild);
+head.appendChild(topImg);head.appendChild(topH);
+document.body.style.padding="12px";
+box.style.padding="12px";
+box.querySelector("h2").style.cssText="background:linear-gradient(90deg,#0033cc,#00a2ff);color:#fff;padding:10px;border-radius:12px;margin:0 0 8px";
+box.querySelectorAll("input,select,button").forEach(e=>{e.style.padding="10px";e.style.margin="5px 0"});
+let loginBtn=[...box.querySelectorAll("button")].find(b=>b.textContent.includes("Login Karo"));
+loginBtn.textContent="Login Now";loginBtn.style.background="#16a34a";
+window.tab=function(n){mode=n;uid.placeholder=n==1?"Mobile number":"Email ID";
+tabM.style.background=n==1?"#16a34a":"#fff";tabM.style.color=n==1?"#fff":"#333";
+tabG.style.background=n==2?"#16a34a":"#fff";tabG.style.color=n==2?"#fff":"#333"};
+tab(1);
+  </script>
 </body></html>   
