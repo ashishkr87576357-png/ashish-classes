@@ -19,4 +19,25 @@ button{background:#f59e0b;color:#fff;border:0;font-weight:bold}
 <input type="password" placeholder="Password">
 <button onclick="alert('Login button kaam kar raha hai!')">Login Karo</button>
 </div>
+  <div id="panel" style="display:none;background:#fff;border-radius:16px;padding:16px;max-width:400px;margin:16px auto;text-align:left">
+<h2>👑 Owner Control Panel</h2>
+<input id="tn" placeholder="Teacher ka naam">
+<input id="tm" placeholder="Teacher mobile">
+<input id="tp" placeholder="Teacher password">
+<button onclick="addT()">Teacher Add Karo</button>
+<h3>Teachers</h3><div id="tl"></div>
+</div>
+<script>
+let T=JSON.parse(localStorage.getItem("T")||"[]");
+function showT(){tl.innerHTML=T.map((t,i)=>"<p><b>"+t.n+"</b> "+t.m+" <button style='width:auto;background:red;padding:6px' onclick='T.splice("+i+",1);saveT()'>Delete</button></p>").join("")||"Koi teacher nahi"}
+function saveT(){localStorage.setItem("T",JSON.stringify(T));showT()}
+function addT(){if(!tn.value||!tm.value||!tp.value)return alert("Naam, mobile, password daalo");T.push({n:tn.value,m:tm.value,p:tp.value});tn.value=tm.value=tp.value="";saveT();alert("Teacher add ho gaya")}
+document.querySelector("button").onclick=function(){
+let r=document.querySelector("select").value;
+let m=document.querySelectorAll("input")[0].value;
+let p=document.querySelectorAll("input")[1].value;
+if(r=="Owner"){if(p=="owner123"){panel.style.display="block";showT();panel.scrollIntoView()}else alert("Owner password galat hai. Sahi hai: owner123")}
+else if(r=="Teacher"){let t=T.find(x=>x.m==m&&x.p==p);alert(t?"Welcome "+t.n+" Sir/Ma'am":"Teacher nahi mila, Owner se add karwao")}
+else alert("Welcome Student! Mobile: "+m)};
+</script>
 </body></html>   
