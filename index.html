@@ -265,4 +265,22 @@ document.querySelector("body div").style.display=open?"none":"flex";
 if(open&&window.scrollY>50)window.scrollTo(0,0);
 },300);
 </script>
+  <script>
+let panels={owner:odash,admin:apanel,faculty:fpanel,student:spanel};
+let saved=localStorage.getItem("session");
+if(saved&&panels[saved]){
+panels[saved].style.display="block";
+if(saved=="student"){sWelcome.textContent="Welcome! "+(localStorage.getItem("sName")||"");
+sNotice.textContent=localStorage.getItem("notice")||"Learners me swagat hai!"}
+if(saved=="faculty")fWelcome.textContent="Namaste, "+(localStorage.getItem("fName")||"")+" Sir/Ma'am";
+if(saved=="admin"){aStu.textContent=users().length;aFac.textContent=T.length}
+}
+setInterval(function(){
+let openKey=Object.keys(panels).find(k=>panels[k].style.display=="block");
+if(openKey){localStorage.setItem("session",openKey);
+if(openKey=="student")localStorage.setItem("sName",sWelcome.textContent.replace("Welcome! ",""));
+if(openKey=="faculty")localStorage.setItem("fName",fWelcome.textContent.replace("Namaste, ","").replace(" Sir/Ma'am",""));
+}else localStorage.removeItem("session");
+},500);
+  </script>
 </body></html>   
