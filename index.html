@@ -40,6 +40,21 @@ if(r=="Owner"){if(p=="owner123"){panel.style.display="block";showT();panel.scrol
 else if(r=="Teacher"){let t=T.find(x=>x.m==m&&x.p==p);alert(t?"Welcome "+t.n+" Sir/Ma'am":"Teacher nahi mila, Owner se add karwao")}
 else alert("Welcome Student! Mobile: "+m)};
 </script>
+  <div id="splash" style="position:fixed;inset:0;background:#123a8f;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s">
+<div style="position:relative;width:220px;height:220px">
+<div id="ring" style="position:absolute;inset:0;border-radius:50%;background:conic-gradient(#f59e0b 0 25%,transparent 25% 50%,#22c55e 50% 75%,transparent 75%);animation:spin 1.2s linear infinite"></div>
+<img src="IMG-20261230-WA0060.webp" style="position:absolute;inset:12px;width:196px;height:196px;object-fit:contain;background:#fff;border-radius:50%;animation:pop 1s ease">
+</div>
+<h1 style="color:#fff;letter-spacing:5px;animation:pop 1.2s ease">LEARNERS</h1>
+<p style="color:#ffd27a">Padho • Samjho • Aage Badho</p>
+</div>
+<style>
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+</style>
+<script>
+setTimeout(function(){splash.style.opacity="0";setTimeout(function(){splash.style.display="none"},650)},3000);
+</script>
   <script>
 let keep=setInterval(function(){
 splash.style.display="flex";splash.style.opacity="1";
