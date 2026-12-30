@@ -86,4 +86,21 @@ splash.style.opacity="0";
 setTimeout(function(){splash.style.display="none"},650);
 },6000);
 </script>
+  <style>#splash{display:none!important}
+@keyframes drop{0%{transform:scale(.05);opacity:0}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+@keyframes spin2{to{transform:rotate(360deg)}}
+.zoomOut{transition:all 1s ease;transform:scale(4)!important;opacity:0}
+</style>
+<div id="sp2" style="position:fixed;inset:0;background:#123a8f;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden">
+<div id="dropBox" style="position:relative;width:220px;height:220px;animation:drop 1.2s ease">
+<div style="position:absolute;inset:-24px;border-radius:50%;border:9px solid transparent;border-top-color:#0033cc;border-right-color:#ffffff;border-bottom-color:#006400;border-left-color:#ffffff;filter:drop-shadow(0 0 8px #fff);animation:spin2 1s linear infinite"></div>
+<img src="IMG-20261230-WA0060.webp" style="position:absolute;inset:12px;width:196px;height:196px;object-fit:contain;background:#fff;border-radius:50%">
+</div>
+<h1 style="color:#fff;letter-spacing:5px">LEARNERS</h1>
+<p style="color:#ffd27a">Padho • Samjho • Aage Badho</p>
+</div>
+<script>
+setTimeout(function(){dropBox.classList.add("zoomOut")},5200);
+setTimeout(function(){sp2.style.display="none"},6200);
+</script>
 </body></html>   
