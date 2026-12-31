@@ -604,4 +604,59 @@ nr.style.display="none";
 alert("Register ho gaya 🎉 Ab apne Mobile Number aur Password se Login karo");
 };
   </script>
+  <script>
+function fixRegister(){
+let img=document.getElementById("nrPhoto");
+let file=img?img.parentElement.querySelector('input[type="file"]'):null;
+if(file&&!file.dataset.fixed){
+file.dataset.fixed="1";
+file.onchange=function(){
+let r=new FileReader();
+r.onload=function(){img.src=r.result;localStorage.setItem("myPhoto",r.result)};
+r.readAsDataURL(file.files[0]);
+};
+}
+let btn=[...document.querySelectorAll("button")].find(b=>/register now/i.test(b.textContent));
+if(btn&&!btn.dataset.fixed){
+btn.dataset.fixed="1";
+btn.onclick=function(){
+let g=id=>document.getElementById(id).value.trim();
+if(!g("nrName")||!g("nrMobile")||!g("nrEmail")||!g("nrPass"))
+return alert("Name, Mobile, Email aur Password zaroor bharo");
+if(g("nrPass")!=g("nrPass2"))
+return alert("Create Password aur Confirm Password ek jaisa nahi hai");
+let u=[];
+try{u=JSON.parse(localStorage.getItem("users")||"[]")}catch(e){}
+u=u.filter(x=>x.id!=g("nrMobile")&&x.email!=g("nrEmail"));
+u.push({id:g("nrMobile"),email:g("nrEmail"),pass:g("nrPass"),name:g("nrName"),
+city:g("nrCity"),state:g("nrState"),pin:g("nrPin"),photo:localStorage.getItem("myPhoto")||""});
+localStorage.setItem("users",JSON.stringify(u));
+document.getElementById("nr").style.display="none";
+let inp=[...document.querySelectorAll("input")].filter(i=>i.offsetParent);
+let idBox=inp.find(i=>/mobile|email|id/i.test(i.placeholder||""));
+if(idBox)idBox.value=g("nrMobile");
+alert("Register ho gaya 🎉 Ab Login karo");
+window.scrollTo(0,0);
+};
+}
+let cards=[...document.querySelectorAll("#spanel div")].filter(d=>d.onclick);
+if(cards.length){
+let order=["All Courses","Job Preparation","Special Batch","Class 1 to 12"];
+let parent=cards[0].parentElement;
+order.forEach(function(n){
+let d=cards.find(x=>x.textContent.includes(n));
+if(d&&parent.lastElementChild!=d)parent.appendChild(d);
+});
+cards.forEach(function(d){
+d.style.color="#fff";
+if(d.textContent.includes("All Courses"))d.style.background="linear-gradient(90deg,#db2777,#f9a8d4)";
+if(d.textContent.includes("Job Preparation")){d.style.background="linear-gradient(90deg,#eab308,#fde047)";d.style.color="#333"}
+if(d.textContent.includes("Special Batch")){d.style.background="linear-gradient(90deg,#f59e0b,#fde68a)";d.style.color="#333"}
+if(d.textContent.includes("Class 1 to 12"))d.style.background="linear-gradient(90deg,#ea580c,#fb923c)";
+});
+}
+}
+fixRegister();
+setInterval(fixRegister,800);
+  </script>
 </body></html>   
