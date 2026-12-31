@@ -706,4 +706,39 @@ else alert("Login ho gaya 🎉 "+me.name);
 }
 },true);
   </script>
+  <script>
+let pageStack=[];
+function snapPage(){
+let s={};
+document.querySelectorAll("[id]").forEach(el=>{s[el.id]=el.style.display});
+return JSON.stringify(s);
+}
+let lastSnap=snapPage();
+document.addEventListener("click",function(e){
+let t=e.target.textContent.trim();
+if(/back|←|⬅/i.test(t)&&t.length<20){
+e.preventDefault();e.stopPropagation();
+let prev=pageStack.pop();
+if(prev){
+let s=JSON.parse(prev);
+Object.keys(s).forEach(id=>{
+let el=document.getElementById(id);
+if(el)el.style.display=s[id];
+});
+lastSnap=prev;
+window.scrollTo(0,0);
+}else{
+history.back();
+}
+return;
+}
+setTimeout(function(){
+let now=snapPage();
+if(now!=lastSnap){
+pageStack.push(lastSnap);
+lastSnap=now;
+}
+},300);
+},true);
+  </script>
 </body></html>   
