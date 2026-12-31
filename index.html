@@ -659,4 +659,51 @@ if(d.textContent.includes("Class 1 to 12"))d.style.background="linear-gradient(9
 fixRegister();
 setInterval(fixRegister,800);
   </script>
+  <script>
+document.addEventListener("click",function(e){
+let t=e.target.textContent.trim();
+if(/register now/i.test(t)){
+e.preventDefault();e.stopPropagation();
+let g=id=>document.getElementById(id).value.trim();
+if(!g("nrName")||!g("nrMobile")||!g("nrEmail")||!g("nrPass"))
+return alert("Name, Mobile, Email aur Password zaroor bharo");
+if(g("nrPass")!=g("nrPass2"))
+return alert("Create Password aur Confirm Password ek jaisa nahi hai");
+let u=[];
+try{u=JSON.parse(localStorage.getItem("users")||"[]")}catch(err){}
+u=u.filter(x=>x.id!=g("nrMobile")&&x.email!=g("nrEmail"));
+u.push({id:g("nrMobile"),email:g("nrEmail"),pass:g("nrPass"),name:g("nrName"),
+city:g("nrCity"),state:g("nrState"),pin:g("nrPin"),photo:localStorage.getItem("myPhoto")||""});
+localStorage.setItem("users",JSON.stringify(u));
+let overlay=document.getElementById("nrPhoto");
+while(overlay&&getComputedStyle(overlay).position!="fixed")overlay=overlay.parentElement;
+if(overlay)overlay.style.display="none";
+let inp=[...document.querySelectorAll("input")].filter(i=>i.offsetParent);
+let idBox=inp.find(i=>/mobile|email|id/i.test(i.placeholder||""));
+let passBox=inp.find(i=>i.type=="password");
+if(idBox)idBox.value=g("nrMobile");
+if(passBox)passBox.value="";
+alert("Register ho gaya 🎉 Ab apna Password daal ke Login karo");
+window.scrollTo(0,0);
+}
+if(t=="Login"){
+let inp=[...document.querySelectorAll("input")].filter(i=>i.offsetParent);
+let idBox=inp.find(i=>/mobile|email|id/i.test(i.placeholder||""));
+let passBox=inp.find(i=>i.type=="password");
+if(!idBox||!passBox)return;
+let u=[];
+try{u=JSON.parse(localStorage.getItem("users")||"[]")}catch(err){}
+let me=u.find(x=>(x.id==idBox.value.trim()||x.email==idBox.value.trim())&&x.pass==passBox.value);
+if(me){
+e.preventDefault();e.stopPropagation();
+localStorage.setItem("me",JSON.stringify(me));
+let panel=document.getElementById("spanel");
+let loginBox=document.getElementById("box");
+if(loginBox)loginBox.style.display="none";
+if(panel){panel.style.display="block";window.scrollTo(0,0)}
+else alert("Login ho gaya 🎉 "+me.name);
+}
+}
+},true);
+  </script>
 </body></html>   
