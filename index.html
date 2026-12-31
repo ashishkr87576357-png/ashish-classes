@@ -558,4 +558,50 @@ let b=[...reg.querySelectorAll("button")].find(x=>/register now/i.test(x.textCon
 if(b)b.onclick=function(){doRegister()};
 },500);
         </script>
+  <script>
+let nr=document.createElement("div");
+nr.style.cssText="display:none;position:fixed;inset:0;background:#e0f2fe;z-index:99999;overflow:auto;padding:20px";
+nr.innerHTML=`
+<div style="max-width:420px;margin:auto;background:#fff;padding:20px;border-radius:16px">
+<h2 style="background:linear-gradient(90deg,#0033cc,#00a2ff);color:#fff;padding:10px;border-radius:12px;text-align:center">🎓 Student Registration</h2>
+<div style="text-align:center">
+<img id="nrPhoto" style="width:100px;height:100px;border-radius:50%;object-fit:cover;background:#e0f2fe;border:3px solid #00a2ff">
+<br><label style="color:#0033cc;font-weight:bold;cursor:pointer">📷 Profile Picture Lagao
+<input type="file" accept="image/*" style="display:none" onchange="nrPhoto.src=URL.createObjectURL(this.files[0])"></label></div>
+<input id="nrName" placeholder="Full Name" style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box">
+<input id="nrCity" placeholder="City" style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box">
+<input id="nrState" placeholder="State" style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box">
+<input id="nrPin" placeholder="Pin Code" inputmode="numeric" style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box">
+<input id="nrEmail" placeholder="Email ID" style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box">
+<input id="nrMobile" placeholder="Mobile Number" inputmode="numeric" style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box">
+<input id="nrPass" type="password" placeholder="Create Password" style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box">
+<input id="nrPass2" type="password" placeholder="Confirm Password" style="width:100%;padding:12px;margin:6px 0;box-sizing:border-box">
+<button onclick="nrRegister()" style="width:100%;padding:14px;background:#16a34a;color:#fff;border:0;border-radius:10px;font-size:17px;font-weight:bold">Register Now</button>
+<p style="text-align:center">Already have an account?
+<a href="#" onclick="nr.style.display='none';return false" style="color:#16a34a;font-weight:bold">Login</a></p>
+</div>`;
+document.body.appendChild(nr);
+window.nr=nr;
+window.register=function(){nr.style.display="block";window.scrollTo(0,0)};
+document.addEventListener("click",function(e){
+if(/new register|register here/i.test(e.target.textContent)){
+e.preventDefault();e.stopPropagation();
+nr.style.display="block";
+}},true);
+window.nrRegister=function(){
+if(!nrName.value||!nrMobile.value||!nrEmail.value||!nrPass.value)
+return alert("Name, Mobile, Email aur Password zaroor bharo");
+if(nrPass.value!=nrPass2.value)
+return alert("Create Password aur Confirm Password ek jaisa nahi hai");
+let u=[];
+try{u=JSON.parse(localStorage.getItem("users")||"[]")}catch(e){}
+if(u.find(x=>x.id==nrMobile.value||x.email==nrEmail.value))
+return alert("Ye Mobile/Email pehle se register hai, seedha Login karo");
+u.push({id:nrMobile.value,email:nrEmail.value,pass:nrPass.value,name:nrName.value,
+city:nrCity.value,state:nrState.value,pin:nrPin.value});
+localStorage.setItem("users",JSON.stringify(u));
+nr.style.display="none";
+alert("Register ho gaya 🎉 Ab apne Mobile Number aur Password se Login karo");
+};
+  </script>
 </body></html>   
