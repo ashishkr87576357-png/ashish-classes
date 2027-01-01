@@ -740,5 +740,41 @@ lastSnap=now;
 }
 },300);
 },true);
-  </script>
+  </script><script>
+let home=document.createElement("div");
+home.id="studentHome";
+home.style.cssText="display:none;position:fixed;inset:0;background:#e0f2fe;z-index:99998;overflow:auto;padding:16px";
+document.body.appendChild(home);
+window.openHome=function(cat){
+let me={};
+try{me=JSON.parse(localStorage.getItem("me")||"{}")}catch(e){}
+let photo=me.photo||localStorage.getItem("myPhoto")||"";
+home.innerHTML=`
+<button onclick="studentHome.style.display='none'" style="padding:10px 16px;border:0;border-radius:10px;background:#0033cc;color:#fff;font-weight:bold">← Back</button>
+<div style="display:flex;align-items:center;gap:12px;margin:16px 0">
+<img src="${photo}" style="width:64px;height:64px;border-radius:50%;object-fit:cover;background:#fff;border:3px solid #00a2ff">
+<div><b style="font-size:20px">${me.name||"Student"}</b><br>${me.city||""} ${me.state||""}</div></div>
+<h2 style="background:linear-gradient(90deg,#0033cc,#00a2ff);color:#fff;padding:14px;border-radius:14px;text-align:center">${cat}</h2>
+<div id="courseList"></div>`;
+let list=home.querySelector("#courseList");
+["Live Class","Recorded Video","Notes / PDF","Test Series"].forEach(function(n){
+let d=document.createElement("div");
+d.textContent=n;
+d.style.cssText="background:#fff;padding:18px;margin:12px 0;border-radius:14px;font-size:18px;font-weight:bold;box-shadow:0 2px 8px #0002;cursor:pointer";
+d.onclick=function(){alert(cat+" - "+n+" jald aa raha hai")};
+list.appendChild(d);
+});
+home.style.display="block";
+window.scrollTo(0,0);
+};
+document.addEventListener("click",function(e){
+let t=e.target.textContent.trim();
+let cats=["All Courses","Job Preparation","Special Batch","Class 1 to 12"];
+let cat=cats.find(c=>t.includes(c));
+let panel=document.getElementById("spanel");
+if(cat&&panel&&panel.contains(e.target)){
+setTimeout(function(){openHome(cat)},100);
+}
+},true);
+</script>
 </body></html>   
