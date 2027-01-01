@@ -776,5 +776,15 @@ if(cat&&panel&&panel.contains(e.target)){
 setTimeout(function(){openHome(cat)},100);
 }
 },true);
+</script><script>
+document.addEventListener("click",function(e){
+let t=e.target.textContent.trim();
+let cats=["All Courses","Job Preparation","Special Batch","Class 1 to 12"];
+let cat=cats.find(c=>t.includes(c));
+if(cat&&t.length<80&&!document.getElementById("studentHome").contains(e.target)){
+e.preventDefault();e.stopPropagation();
+openHome(cat);
+}
+},true);
 </script>
 </body></html>   
